@@ -98,3 +98,13 @@ td i{display:inline-block;width:100%;max-width:90px;height:22px;border-radius:4p
 .pics svg{display:block;width:100%;max-height:190px;background:#e6eef0;border-radius:12px;margin-bottom:6px}
 .pics small{display:block;font-weight:600;color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--soft);border-radius:10px;padding:6px 10px;font-weight:800}
+/* tayyorlanayotgan sinf */
+.wip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,56px);align-items:center;padding:20px 0}
+.wip svg{display:block;width:100%;background:#e6eef0;border-radius:16px}
+.wip h2{font-size:clamp(26px,4.5vw,42px);font-weight:900}
+.wip p{font-size:18px;margin:0 0 10px;max-width:32em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--main);background:var(--main);color:#fff;font-weight:800;text-decoration:none}
+.btn.alt{background:none;color:var(--ink)}
+.tom{animation:tom 1.6s infinite ease-in}
+@keyframes tom{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(58px);opacity:1}}
+@media(max-width:700px){.wip{grid-template-columns:1fr}}
