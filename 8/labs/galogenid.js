@@ -1,0 +1,13 @@
+/* 28-§, 3- va 4-laboratoriya ishlari. Xlorid, bromid va yodid ionlariga sifat reaksiyalari (20-jadval) */
+PROBA({id:'galogenid',bob:4,mavzu:'28',title:'Galogenidlarni aniqlash',text:'Kumush nitrat tomizing: oq, sarg‘ish yoki sariq cho‘kma nimani bildiradi?',
+icon:G.icon([['#fff',60],['#f2e9b0',120],['#f0d53c',180],['#2b2f7a',240]].map((a,i)=>G.tube(a[1],122,104,.6,i==3?'#2b2f7a':'#e6f2f7',i==3?'':G.pile(0,-4,14,24,a[0],'#b9a86a'),34)).join('')),
+goal:'Kumush nitrat galogenid ionlari bilan har xil rangli cho‘kma beradi. Tuproqda xloridlar borligini ham shu usulda bilamiz. Yodni esa kraxmal «ushlaydi».',
+eq:[['Eritmalar','HCl, NaCl, NaBr, NaI va tuproq filtrati.',Q.tube],['Kumush nitrat','AgNO₃ eritmasi.',Q.bottle('AgNO₃','','#eaf4f8')],['Yod eritmasi','Spirtdagi eritma.',Q.bottle('I₂','yod','#a4521c')],['Kraxmal kleysteri','Yodni aniqlash uchun.',Q.bottle('Kraxmal','','#fbfbf3')]],
+warn:'Kumush nitrat terida qora dog‘ qoldiradi.',start:'1-probirkaga kumush nitrat tomizing.',
+sm:[{k:'hcl',n:'HCl',c:'#e9f3f7'},{k:'cl',n:'NaCl',c:'#e9f3f7'},{k:'br',n:'NaBr',c:'#e9f3f7'},{k:'i',n:'NaI',c:'#e9f3f7'},{k:'tu',n:'Tuproq',c:'#eee6d2'},{k:'kr',n:'Kraxmal',c:'#f7f7ee'}],
+rg:[{k:'ag',a:'AgNO₃',c:'#eaf4f8'},{k:'yo',a:'I₂',b:'yod',c:'#a4521c'}],
+r:(m,g)=>g=='yo'?(m=='kr'?['#2b2f7a',0,0,'to‘q ko‘k rang! Yod kraxmalni shunday bo‘yaydi.','to‘q ko‘k']:['#e0a060',0,0,'faqat yodning o‘z rangi, reaksiya yo‘q.','o‘zgarmadi']):{hcl:['#f4f8fa','#ffffff',0,'oq pag‘asimon cho‘kma AgCl.','oq'],cl:['#f4f8fa','#ffffff',0,'oq pag‘asimon cho‘kma AgCl.','oq'],br:['#f6f3dc','#f0e3a0',0,'sarg‘ish cho‘kma AgBr.','sarg‘ish'],i:['#f7efb0','#f0cf30',0,'sariq cho‘kma AgI.','sariq'],tu:['#efeadc','#ffffff',0,'oq loyqa: tuproqda xloridlar bor.','oq'],kr:['#f7f7ee',0,0,'o‘zgarish yo‘q.','o‘zgarmadi']}[m],
+need:['hcl+ag','cl+ag','br+ag','i+ag','tu+ag','kr+yo'],ask:'5 ta eritmaga AgNO₃, kraxmalga yod tomizing',
+big:'Cl⁻ — oq, Br⁻ — sarg‘ish, I⁻ — sariq cho‘kma beradi',res:'<div class="note">AgNO₃ + NaCl = AgCl↓ + NaNO₃<br>AgNO₃ + NaBr = AgBr↓ + NaNO₃<br>AgNO₃ + NaI = AgI↓ + NaNO₃</div><div class="note">Kartoshka va nonga yod tomizilsa ham ko‘karadi: ularda kraxmal bor.</div>',
+qs:[['Eritmaga AgNO₃ qo‘shilganda sariq cho‘kma tushdi. Qaysi ion bor?',['Cl⁻','I⁻','Na⁺'],1,'AgI — sariq cho‘kma.'],['Xlorid ioni uchun reaktiv qaysi?',['Kumush nitrat','Kraxmal','Natriy gidroksid'],0,'Oq pag‘asimon AgCl hosil bo‘ladi.'],['Kraxmal nima bilan ko‘karadi?',['Xlorid kislota bilan','Yodid ioni bilan','Erkin yod bilan'],2,'NaI eritmasi kraxmalni bo‘yamaydi, faqat I₂ bo‘yaydi.'],['Tuproq filtratida oq cho‘kma tushdi. Bu nimani bildiradi?',['Tuproqda xloridlar bor','Tuproq toza','Tuproqda yod bor'],0,'Sho‘rlangan tuproqda xloridlar ko‘p bo‘ladi.']]
+});

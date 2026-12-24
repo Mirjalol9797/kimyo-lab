@@ -12,6 +12,8 @@ const phCol=p=>{p=Math.max(0,Math.min(14,p));const i=Math.min(13,Math.floor(p));
 
 /* Bajarilgan ishlar shu brauzerda saqlanadi */
 const store={get(){try{return JSON.parse(localStorage.getItem('kimyo-lab')||'{}')}catch(e){return{}}},add(id){try{localStorage.setItem('kimyo-lab',JSON.stringify({...store.get(),[id]:1}))}catch(e){}}};
+/* 7-sinfda mavzular 1.3, 8-sinfda paragraflar 12-§ */
+const mv=l=>l.mavzu+(CLS.par?'-§':'-mavzu');
 const states={};
 const keep=()=>window.claude?.hot?.snapshot?.(()=>states);
 
@@ -20,7 +22,7 @@ function route(){
  const root=document.createElement('div');root.className='wrap';
  document.title=lab?lab.title+' — '+name:name;
  if(lab){
-  head.innerHTML=`<a href="#menu">← Barcha tajribalar</a><h1>${lab.title}</h1><p>Virtual laboratoriya · Kimyo, ${CLS.n}-sinf · ${lab.mavzu}-mavzu</p><div class="steps" id="steps"></div>`;
+  head.innerHTML=`<a href="#menu">← Barcha tajribalar</a><h1>${lab.title}</h1><p>Virtual laboratoriya · Kimyo, ${CLS.n}-sinf · ${mv(lab)}</p><div class="steps" id="steps"></div>`;
   main.replaceChildren(root);
   lab.mount(root,{saved:states[lab.id],save(s){states[lab.id]=s;keep()},done(){store.add(CLS.n+'/'+lab.id)},
    steps(n){document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<span class="${i==n?'on':''}">${i+1}. ${s}</span>`).join('')}});
@@ -29,10 +31,10 @@ function route(){
   head.innerHTML=`<a href="../index.html">← Barcha sinflar</a><h1>${name}</h1><p>Darslikdagi tajribalarni telefon yoki kompyuterda bajaring</p>`;
   if(!LABS.length){ /* sinf hali tayyor emas */
    head.innerHTML=`<a href="../index.html">← Barcha sinflar</a><h1>${name}</h1>`;
-   root.innerHTML=`<div class="wip"><svg viewBox="0 0 240 190" aria-hidden="true"><path d="M0 168h240v22H0z" fill="#a9622e"/><path d="M196 8V168M150 166H226" stroke="#7d9097" stroke-width="8"/><path d="M106 40H196" stroke="#5f7076" stroke-width="8"/><rect x="96" y="8" width="20" height="62" fill="#c9dcf3" stroke="#6f8d96" stroke-width="3"/><path d="M92 74h28" stroke="#c93a1e" stroke-width="8" stroke-linecap="round"/><ellipse class="tom" cx="106" cy="88" rx="3.5" ry="5" fill="#3f9bc8"/><path d="M92 98V112L62 156Q56 168 68 168H144Q156 168 150 156L120 112V98" fill="#fff" fill-opacity=".7" stroke="#6f8d96" stroke-width="3.500"/><path d="M70 148H142L148 158Q152 166 142 166H70Q60 166 64 158Z" fill="#9dbd1e"/></svg><div><h2>Bu sinf ustida ish olib borilmoqda</h2><p>${CLS.n}-sinf tajribalari tayyorlanmoqda. Tayyor bo‘lishi bilan shu sahifada paydo bo‘ladi.</p><p>Hozircha 7-sinf laboratoriyasi ochiq.</p><div class="row"><a class="btn" href="../7/index.html">7-sinf tajribalari</a><a class="btn alt" href="../index.html">Barcha sinflar</a></div></div></div>`;
+   root.innerHTML=`<div class="wip"><svg viewBox="0 0 240 190" aria-hidden="true"><path d="M0 168h240v22H0z" fill="#a9622e"/><path d="M196 8V168M150 166H226" stroke="#7d9097" stroke-width="8"/><path d="M106 40H196" stroke="#5f7076" stroke-width="8"/><rect x="96" y="8" width="20" height="62" fill="#c9dcf3" stroke="#6f8d96" stroke-width="3"/><path d="M92 74h28" stroke="#c93a1e" stroke-width="8" stroke-linecap="round"/><ellipse class="tom" cx="106" cy="88" rx="3.5" ry="5" fill="#3f9bc8"/><path d="M92 98V112L62 156Q56 168 68 168H144Q156 168 150 156L120 112V98" fill="#fff" fill-opacity=".7" stroke="#6f8d96" stroke-width="3.500"/><path d="M70 148H142L148 158Q152 166 142 166H70Q60 166 64 158Z" fill="#9dbd1e"/></svg><div><h2>Bu sinf ustida ish olib borilmoqda</h2><p>${CLS.n}-sinf tajribalari tayyorlanmoqda. Tayyor bo‘lishi bilan shu sahifada paydo bo‘ladi.</p><p>Hozircha 7- va 8-sinf laboratoriyalari ochiq.</p><div class="row"><a class="btn" href="../7/index.html">7-sinf</a><a class="btn" href="../8/index.html">8-sinf</a><a class="btn alt" href="../index.html">Barcha sinflar</a></div></div></div>`;
   }else
-  root.innerHTML=Object.keys(CLS.bob).map(b=>{const L=LABS.filter(l=>l.bob==b).sort((x,y)=>x.mavzu.localeCompare(y.mavzu));
-   return L.length?`<h2>${b}-bob. ${CLS.bob[b]}</h2><div class="labs">${L.map(l=>`<a href="#${l.id}"><svg viewBox="0 0 300 150" aria-hidden="true">${l.icon}</svg><span><b>${l.title}</b><small>${l.mavzu}-mavzu. ${l.text}</small>${ok[CLS.n+'/'+l.id]?'<em>✓ Bajarilgan</em>':''}</span></a>`).join('')}</div>`:''}).join('');
+  root.innerHTML=Object.keys(CLS.bob).map(b=>{const L=LABS.filter(l=>l.bob==b).sort((x,y)=>x.mavzu.localeCompare(y.mavzu,undefined,{numeric:true}));
+   return L.length?`<h2>${b}-bob. ${CLS.bob[b]}</h2><div class="labs">${L.map(l=>`<a href="#${l.id}"><svg viewBox="0 0 300 150" aria-hidden="true">${l.icon}</svg><span><b>${l.title}</b><small>${mv(l)}. ${l.text}</small>${ok[CLS.n+'/'+l.id]?'<em>✓ Bajarilgan</em>':''}</span></a>`).join('')}</div>`:''}).join('');
   main.replaceChildren(root);
  }
  scrollTo(0,0);

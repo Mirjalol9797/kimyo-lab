@@ -106,3 +106,32 @@ const SIM=L=>LAB({...L,mount(app,{steps,save,done,saved}){
  app.__t={st:()=>st,zones:()=>L.zones?.(st.s),things};
  st=saved&&saved.s?saved:fresh();render();
 }});
+
+/* PROBA — probirkalar bilan sifat reaksiyalari uchun tayyor andoza.
+   sm: namunalar {k,n,f,c,hid}, rg: reaktivlar {k,a,b,c,heat}, r(namuna,reaktiv) → [eritma rangi, cho‘kma, gaz, matn, qisqa matn],
+   need: shart bo‘lgan juftliklar ('namuna+reaktiv'), opts: noma’lum namunalar uchun javoblar [[k,nom]] */
+const PROBA=C=>{const n=C.sm.length,X=i=>400/n*(i+.5),W=n>5?26:30,m=C.rg.length,RX=j=>400/m*(j+.5),hid=C.sm.map((x,i)=>x.hid?i:-1).filter(i=>i>=0);
+ const sm=(s,i)=>C.sm[s.ord[i]],nm=(s,i)=>{const x=sm(s,i);return x.hid&&!s.id[i]?`№ ${hid.indexOf(i)+1}`:x.n};
+ const tab=s=>`<table><tr><th>Namuna</th>${C.rg.map(r=>`<th>${r.a}${r.b?' '+r.b:''}</th>`).join('')}</tr>${C.sm.map((_,i)=>`<tr><td><b>${nm(s,i)}</b></td>${C.rg.map(r=>{if(!s.log[i+r.k])return'<td>—</td>';const q=C.r(sm(s,i).k,r.k),c=q[1]||q[2]||q[0];return `<td><i style="background:${c};width:18px;height:18px;border:1px solid #7f98a1;margin-right:5px"></i>${q[4]}</td>`}).join('')}</tr>`).join('')}</table>`;
+ const need=s=>C.need.filter(p=>{const[a,b]=p.split('+'),i=s.ord.findIndex(o=>C.sm[o].k==a);return s.log[i+b]}).length;
+ const O=(s,i)=>C.opts.map(o=>['o'+o[0],o[1],s.id[i]==o[0]]);
+ return SIM({...C,
+ init(){const o=hid.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);let j=0;return{sel:0,ord:C.sm.map((x,i)=>x.hid?o[j++]:i),cur:C.sm.map(()=>null),log:{},id:{}}},
+ zones:()=>Object.fromEntries(C.sm.map((_,i)=>['t'+i,[X(i)-26,165,X(i)+26,300]])),
+ things:s=>C.rg.map((r,j)=>({k:r.k,x:RX(j),y:96,box:[-26,-58,26,24],to:C.sm.map((_,i)=>'t'+i),svg:G.bottle(0,0,r.a,r.b||'',r.c)})),
+ bg(s,t){let h=G.shelf(6,388,96)+`<rect x="4" y="206" width="392" height="7" rx="2" fill="#8fa1a7"/>`;
+  C.sm.forEach((_,i)=>{const x=X(i),b=sm(s,i),c=s.cur[i],q=c&&C.r(b.k,c.r),p=c?c.p:0;if(s.sel==i)h+=`<rect x="${x-W/2-10}" y="168" width="${W+20}" height="130" rx="10" fill="#ffdb3d" opacity=".5"/>`;
+   let ins='';if(q&&q[1]){const g=Math.min(1,p*1.4);ins=`<path d="M${1-W/2} -58H${W/2-1}V${-W/2}A${W/2-1} ${W/2-1} 0 0 1 ${1-W/2} ${-W/2}Z" fill="${q[1]}" opacity="${(g*(1-p*.55)*.85).toFixed(2)}"/><path d="M${1-W/2} ${-W/2-18*p}H${W/2-1}V${-W/2}A${W/2-1} ${W/2-1} 0 0 1 ${1-W/2} ${-W/2}Z" fill="${q[1]}" opacity="${g}"/>`;for(let k=0;k<12&&p<.98;k++)ins+=`<circle cx="${(Math.sin(k*5.3)*(W/2-5)).toFixed(1)}" cy="${(-56+((t*22+k*9)%44)).toFixed(1)}" r="2.2" fill="${q[1]}" stroke="#8a9aa0" stroke-width=".5" opacity="${g}"/>`}
+   if(q&&q[2])ins+=G.bub(0,W/2-6,-10,-54,8,t);
+   if(c&&C.rg.find(r=>r.k==c.r).heat&&p<1)h+=G.flame(x,304,.5,t);
+   h+=G.tube(x,292,112,c?.54:.44,q?mixc(b.c,q[1]=='#ffffff'&&q[0][1]=='f'?'#c3dbe6':q[0],Math.min(1,p*1.6)):b.c,ins,W)+(q&&q[1]&&p>.25?`<path d="M${x+1-W/2} ${292-W/2-18*p}q${W/8} -4 ${W/4-.5} 0t${W/4-.5} 0t${W/4-.5} 0t${W/4-.5} 0" fill="none" stroke="#6f8d96" stroke-width="1.4"/>`+[-6,1,7,-2,4].map((d,k)=>`<circle cx="${x+d}" cy="${286-k*5*p}" r="1.1" fill="#6f8d96" opacity=".7"/>`).join(''):'')+(q&&q[2]?G.steam(x,186,7,t,q[2],W/3,34):'')+G.lab(x,nm(s,i))});return h},
+ fg(s,t,a){const p=a.p('dr');if(p==null)return'';const r=C.rg.find(r=>r.k==s.now),x=X(s.sel);return `<g transform="translate(${x+16} ${150}) rotate(-105) scale(.75)">${G.bottle(0,52,'','',r.c)}</g>`+[0,1,2].map(k=>{const u=(p*2.2-k*.4);return u>0&&u<1?`<ellipse cx="${x}" cy="${158+u*76}" rx="2.6" ry="3.6" fill="${r.c}" stroke="#48636c" stroke-width=".6"/>`:''}).join('')},
+ drop(k,z,s,a){if(a.busy())return;const i=+z.slice(1);s.sel=i;s.now=k;if(s.cur[i])s.cur[i]=null;a.snd('drip');const r=C.rg.find(r=>r.k==k);a.say(`${nm(s,i)}: ${r.a}${r.b?' '+r.b:''} qo‘shilmoqda…`);a.run('dr',1000,()=>{s.cur[i]={r:k,p:0};s.log[i+k]=1;const q=C.r(sm(s,i).k,k);if(q[2])a.snd('fizz');a.say(`${nm(s,i)}: ${q[3]}`,/yo‘q|o‘zgarmadi|^eriydi|cho‘kma tushmadi/.test(q[4])?'':'ok')})},
+ tap(k,s,a){if(k[0]=='t'&&k.length<3&&!C.rg.some(r=>r.k==k)){s.sel=+k.slice(1);a.say(`${nm(s,s.sel)} tanlandi. Reaktiv shishasini bosing yoki probirkaga olib boring.`)}else this.drop(k,'t'+s.sel,s,a)},
+ tick(s,dt){for(const c of s.cur)if(c&&c.p<1)c.p=Math.min(1,c.p+dt/3)},
+ ctl(s){const i=s.sel;return C.opts&&sm(s,i).hid?[{t:`${nm(s,i)} probirkada nima bor?`,b:O(s,i).slice(0,C.opts.length>3?2:3)},...(C.opts.length>3?[{t:'',b:O(s,i).slice(2)}]:[])]:[]},
+ act(k,s,a){const i=s.sel;if(!Object.keys(s.log).some(q=>q.startsWith(i+'')&&C.rg.some(r=>i+r.k==q)))return a.say('Avval bu namunani reaktivlar bilan tekshiring.','bad');if(k.slice(1)==sm(s,i).k){s.id[i]=k.slice(1);a.say(`To‘g‘ri! Bu — ${sm(s,i).n}.`,'ok')}else a.say('Mos emas. Jadvaldagi natijalarga yana qarang yoki boshqa reaktivni sinang.','bad')},
+ tasks(s){const T=[];if(C.need.length)T.push([need(s)==C.need.length,C.ask,`${need(s)}/${C.need.length}`]);if(hid.length){const d=hid.filter(i=>s.id[i]).length;T.push([d==hid.length,'Noma’lum moddalarni aniqlang',`${d}/${hid.length} · probirkani tanlab, javobni bosing`])}return T},
+ side:s=>'<h3>Kuzatishlar</h3><div class="scroll">'+tab(s)+'</div>',
+ result:s=>`<p class="big">${C.big}</p><div class="scroll">${tab(s)}</div>${C.res||''}`
+ })};
