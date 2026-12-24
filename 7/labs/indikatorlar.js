@@ -1,0 +1,28 @@
+/* 5.3-mavzu. Indikatorlar: lakmus va qizil karam (5.1- va 5.2-jadvallar) */
+{const R='#e8798c',B='#8d86c9',CAB={k:'#d6336c',n:'#7b4fa3',i:'#3f9b6b'},N={k:'Kislotali',n:'Neytral',i:'Ishqoriy'},X=[80,200,320];
+const col=(t,k)=>t=='r'?(k=='i'?B:R):t=='b'?(k=='k'?R:B):CAB[k];
+SIM({id:'indikatorlar',bob:5,mavzu:'5.3',title:'Indikatorlar',text:'Uchta rangsiz eritma: lakmus va qizil karam yordamida qaysi biri kislota ekanini toping.',
+icon:G.icon([['#d6336c',60],['#7b4fa3',150],['#3f9b6b',240]].map(a=>G.flask(a[1],126,.6,a[0],1.25)).join('')),
+goal:'A, B va D kolbalarda rangsiz eritmalar bor: biri kislotali, biri neytral, biri ishqoriy. Ko‘rinishidan farqlab bo‘lmaydi, indikatorlar yordam beradi.',
+eq:[['3 ta kolba','A, B va D noma’lum eritmalar.',Q.flask],['Qizil lakmus qog‘ozi','Ishqorda ko‘karadi.',G.svg('0 0 52 60',`<rect x="18" y="4" width="16" height="52" fill="${R}"/>`)],['Ko‘k lakmus qog‘ozi','Kislotada qizaradi.',G.svg('0 0 52 60',`<rect x="18" y="4" width="16" height="52" fill="${B}"/>`)],['Qizil karam ekstrakti','Tabiiy indikator, barglari suvda maydalab filtrlangan.',Q.bottle('Qizil','karam','#b48ad0')]],
+warn:'Noma’lum eritmani hidlamang va tatib ko‘rmang.',
+init:()=>({kind:['k','n','i'].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),t:{r:[0,0,0],b:[0,0,0],c:[0,0,0]},ans:[0,0,0],sel:0}),
+start:'Lakmus qog‘ozini kolbaga botiring.',
+zones:()=>({f0:[30,170,130,298],f1:[150,170,250,298],f2:[270,170,370,298]}),
+things:()=>[{k:'r',x:70,y:106,box:[-26,-60,26,30],to:['f0','f1','f2'],svg:`<rect x="-7" y="-50" width="14" height="50" fill="${R}" stroke="#48636c"/><rect x="11" y="-46" width="10" height="46" fill="${R}" stroke="#48636c"/>`},
+ {k:'b',x:170,y:106,box:[-26,-60,26,30],to:['f0','f1','f2'],svg:`<rect x="-7" y="-50" width="14" height="50" fill="${B}" stroke="#48636c"/><rect x="11" y="-46" width="10" height="46" fill="${B}" stroke="#48636c"/>`},
+ {k:'c',x:280,y:112,box:[-28,-60,28,24],to:['f0','f1','f2'],svg:G.bottle(0,0,'Qizil','karam','#b48ad0')}],
+bg:s=>G.shelf(30,300)+G.t(75,132,'Qizil lakmus')+G.t(175,132,'Ko‘k lakmus')+G.t(280,132,'Ekstrakt')+X.map((x,i)=>(s.sel==i?`<rect x="${x-48}" y="196" width="96" height="103" rx="12" fill="#c93a1e" opacity=".13"/>`:'')+G.flask(x,298,.62,'#dbeef4',1.1)+G.t(x,280,'ABD'[i],22)).join(''),
+fg(s,t,a){let h='';X.forEach((x,i)=>{h+=['r','b','c'].map((k,j)=>s.t[k][i]?(k=='c'?`<circle cx="${x+30}" cy="319" r="11" fill="${col(k,s.kind[i])}" stroke="#fff" stroke-width="2"/>`:`<rect x="${x-42+j*30}" y="309" width="24" height="20" rx="3" fill="${col(k,s.kind[i])}" stroke="#fff" stroke-width="2"/>`):'').join('')});
+ const p=a.p('dip');if(p!=null){const[k,i]=s.now,x=X[i],y=205+Math.sin(p*Math.PI)*42;h+=k=='c'?`<circle cx="${x+30}" cy="${205+p*110}" r="4" fill="#7b4fa3"/>`:`<rect x="${x-6}" y="${y-44}" width="12" height="52" fill="${k=='r'?R:B}" stroke="#48636c"/>`+(p>.45?`<rect x="${x-5.5}" y="${y-14}" width="11" height="21.5" fill="${col(k,s.kind[i])}"/>`:'')}
+ return h},
+drop(k,z,s,a){const i=+z[1];if(a.busy())return;s.sel=i;s.now=[k,i];a.snd('drip');a.say(`${'ABD'[i]} kolba tekshirilmoqda…`);a.run('dip',1300,()=>{s.t[k][i]=1;const c=s.kind[i];
+ a.say(`${'ABD'[i]} kolba: `+(k=='c'?`ekstrakt ${c=='k'?'qizil-pushti':c=='i'?'yashil':'siyohrang'} bo‘ldi.`:(col(k,c)==(k=='r'?R:B)?`${k=='r'?'qizil':'ko‘k'} lakmus o‘zgarmadi.`:`${k=='r'?'qizil lakmus ko‘kardi':'ko‘k lakmus qizardi'}!`)))})},
+tap(k,s,a){if(k[0]=='f'){s.sel=+k[1];a.say(`${'ABD'[s.sel]} kolba tanlandi. Unga indikator botiring yoki muhitini belgilang.`)}else this.drop(k,'f'+s.sel,s,a)},
+ctl:s=>[{t:`${'ABD'[s.sel]} kolbadagi eritma muhiti:`,b:['k','n','i'].map(k=>[k,N[k],s.ans[s.sel]==k])}],
+act(k,s,a){const i=s.sel;if(!s.t.r[i]&&!s.t.b[i]&&!s.t.c[i])return a.say('Avval bu kolbani indikator bilan tekshiring.','bad');
+ if(k==s.kind[i]){s.ans[i]=k;a.say(`To‘g‘ri! ${'ABD'[i]} kolbada ${N[k].toLowerCase()} eritma.`,'ok')}else{s.ans[i]=0;a.say(s.t.b[i]&&s.t.r[i]||s.t.c[i]?'Mos emas. Qog‘oz ranglariga yana qarang.':'Mos emas. Bitta lakmus yetarli emas, boshqasi bilan ham tekshiring.','bad')}},
+tasks(s){const n=k=>s.t[k].reduce((a,b)=>a+b),l=n('r')+n('b');return[[l==6,'Uchala eritmani qizil va ko‘k lakmus bilan tekshiring',l+'/6'],[n('c')==3,'Qizil karam ekstraktini tomizing',n('c')+'/3'],[s.ans.every(Boolean),'Har bir kolbadagi muhitni aniqlang',s.ans.filter(Boolean).length+'/3']]},
+result:s=>`<p class="big">${s.kind.map((k,i)=>`${'ABD'[i]} — ${N[k].toLowerCase()}`).join(', ')}</p><table><tr><th>Eritma</th><th>Qizil lakmus</th><th>Ko‘k lakmus</th><th>Qizil karam</th></tr>${['k','n','i'].map(k=>`<tr><td><b>${N[k]}</b></td>${['r','b','c'].map(t=>`<td><i style="background:${col(t,k)}"></i></td>`).join('')}</tr>`).join('')}</table><div class="note">Neytral eritmada ikkala lakmus ham o‘zgarmaydi. Shuning uchun faqat qizil lakmus bilan kislotani neytral eritmadan ajratib bo‘lmaydi.</div>`,
+qs:[['Qizil lakmus eritmada o‘zgarmadi. Bu eritma aniq kislotami?',['Ha, albatta','Yo‘q, u neytral ham bo‘lishi mumkin','Yo‘q, u aniq ishqor'],1,'Qizil lakmus kislotada ham, neytral eritmada ham o‘zgarmaydi. Ko‘k lakmus bilan ham tekshirish kerak.'],['Ishqor qizil lakmusni qanday rangga bo‘yaydi?',['Ko‘k','Sariq','Yashil'],0,'Ishqoriy muhitda qizil lakmus ko‘karadi.'],['Indikator nima?',['Eritmani neytrallaydigan modda','Suvni tozalaydigan modda','Muhitga qarab rangini o‘zgartiradigan bo‘yoq'],2,'Indikator rangi eritma kislotali yoki ishqoriy ekanini ko‘rsatadi.'],['Tirnoqgul ekstrakti kislotada ham, ishqorda ham sariq. U indikator bo‘la oladimi?',['Ha','Yo‘q, chunki rangi o‘zgarmaydi','Faqat ishqor uchun'],1,'Indikatorning rangi har xil muhitda har xil bo‘lishi kerak.']]
+})}

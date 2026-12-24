@@ -1,0 +1,23 @@
+/* 2.1-mavzu. Qattiq, suyuq va gazsimon moddalarni siqish */
+{const X=[80,200,320],N=['Havo (gaz)','Suv (suyuq)','Marmar (qattiq)'],V=(i,n)=>i?20:[20,15,12,10][n];
+SIM({id:'siqiluvchanlik',bob:2,mavzu:'2.1',title:'Nimani siqish mumkin?',text:'Shprisdagi havo, suv va marmarga yuk qo‘ying: qaysi birining hajmi kichrayadi?',
+icon:G.icon([60,150,240].map((x,i)=>`<path d="M${x-16} 30V122H${x+16}V30" fill="${['#eaf4f7','#9fd0ec','#d9d9d4'][i]}" stroke="#6f8d96" stroke-width="3"/><rect x="${x-16}" y="${i?44:78}" width="32" height="8" fill="#33434a"/><path d="M${x} ${i?44:78}V${i?20:54}" stroke="#33434a" stroke-width="6"/><rect x="${x-20}" y="${i?8:42}" width="40" height="14" rx="3" fill="#c93a1e"/>`).join('')),
+goal:'Uchta yopiq shprisda bir xil hajm — 20 ml: havo, suv va marmar. Ustiga yuk qo‘yib, hajm o‘zgarishini kuzatamiz.',
+eq:[['3 ta shpris','Uchi yopilgan, porsheni erkin harakatlanadi.',G.svg('0 0 52 60','<path d="M16 14V56H36V14" fill="#eaf4f7" stroke="#6f8d96" stroke-width="3"/><path d="M26 30V4M16 4H36" stroke="#33434a" stroke-width="5"/><rect x="17" y="28" width="18" height="6" fill="#33434a"/>')],['Yuklar','Porshenni pastga bosadi.',G.svg('-24 -30 48 40','<path d="M-18 6L-13 -18H13L18 6Z" fill="#c93a1e"/><rect x="-5" y="-25" width="10" height="8" fill="#8a2410"/>')]],
+init:()=>({n:[0,0,0],v:[20,20,20]}),start:'Yukni shpris ustiga qo‘ying.',
+zones:()=>({s0:[34,20,126,298],s1:[154,20,246,298],s2:[274,20,366,298]}),
+things:s=>[{k:'w',x:28,y:292,box:[-24,-34,24,10],to:['s0','s1','s2'],svg:'<path d="M-18 6L-13 -18H13L18 6Z" fill="#c93a1e"/><rect x="-5" y="-25" width="10" height="8" fill="#8a2410"/>'}],
+bg:(s,t)=>X.map((x,i)=>{const v=s.v[i],H=v*6.6,y=288-H;let q='';
+ if(i==0)for(let k=0;k<9;k++)q+=`<circle cx="${x+Math.sin(t*(1.6+k*.23)+k*2)*23}" cy="${288-H/2+Math.cos(t*(1.9-k*.11)+k)*(H/2-7)}" r="4" fill="#2f86b8"/>`;
+ else if(i==1)for(let k=0;k<66;k++)q+=`<circle cx="${x-25+(k%6)*10+Math.sin(t*2+k*1.7)*2}" cy="${282-Math.floor(k/6)*12+Math.cos(t*2.3+k)*2}" r="4.6" fill="#2f86b8"/>`;
+ else for(let k=0;k<72;k++)q+=`<circle cx="${x-25+(k%6)*10+Math.sin(t*24+k)*.5}" cy="${283-Math.floor(k/6)*11}" r="5" fill="#7d8a8f"/>`;
+ return `<path d="M${x-32} 140V290H${x+32}V140" fill="#fff" fill-opacity=".7"/>${q}<rect x="${x-31}" y="${y-10}" width="62" height="10" fill="#33434a"/><rect x="${x-4}" y="${y-74}" width="8" height="64" fill="#5f7076"/><rect x="${x-26}" y="${y-80}" width="52" height="7" rx="2" fill="#33434a"/>`+[...Array(s.n[i])].map((_,k)=>`<path d="M${x-22} ${y-80-k*19}L${x-17} ${y-97-k*19}H${x+17}L${x+22} ${y-80-k*19}Z" fill="#c93a1e" stroke="#8a2410"/>`).join('')+`<path d="M${x-32} 140V290H${x+32}V140" fill="none" stroke="#6f8d96" stroke-width="2.5"/>`+[0,5,10,15,20].map(m=>`<path d="M${x+32} ${288-m*6.6}h7" stroke="#33434a" stroke-width="1.5"/>`+G.t(x+42,292-m*6.6,m,10,'#10262c','start')).join('')+G.lab(x,N[i],Math.round(v)+' ml')}).join(''),
+drop(k,z,s,a){const i=+z[1];if(s.n[i]>2)return a.say('Bu shprisda yuk yetarli.');s.n[i]++;a.snd('click');a.say(i?`${N[i]}: hajm o‘zgarmadi — 20 ml.`:`Havo siqildi: ${V(0,s.n[0])} ml.`,i?'':'ok')},
+tap(k,s,a){if(k=='w'){const i=s.n.indexOf(Math.min(...s.n));return this.drop('w','s'+i,s,a)}this.drop('w',k,s,a)},
+tick(s,dt){s.v[0]+=(V(0,s.n[0])-s.v[0])*Math.min(1,dt*6)},
+ctl:s=>[{t:'Yuklar',b:[['off','Hammasini olish',0,!s.n.some(Boolean)]]}],
+act(k,s,a){s.max=s.max||[0,0,0];s.n=[0,0,0];a.say('Yuklar olindi: havo yana 20 ml ga kengaydi.')},
+tasks(s){s.max=(s.max||[0,0,0]).map((m,i)=>Math.max(m,s.n[i]));return ['Havoga','Suvga','Marmarga'].map((n,i)=>[s.max[i]>1,`${n} kamida 2 ta yuk qo‘ying`,`${s.max[i]}/2`])},
+result:()=>`<p class="big">Faqat havo siqildi: 20 ml dan 10 ml gacha</p>${G.plot({x:[0,3,1],y:[0,25,5],xl:'Yuklar soni',yl:'Hajm, ml',L:[{p:[[0,20],[1,20],[2,20],[3,20]],c:'#0b7285',n:'suv va marmar'},{p:[[0,20],[1,15],[2,12],[3,10]],c:'#c93a1e',n:'havo'}]})}<div class="note">Gaz zarralari bir-biridan uzoq, orasida bo‘sh joy ko‘p, shuning uchun ularni yaqinlashtirish oson. Suyuq va qattiq moddada zarralar zich joylashgan.</div>`,
+qs:[['Nega gazni siqish oson?',['Gaz zarralari yumshoq','Zarralar orasidagi masofa katta','Gazda zarralar yo‘q'],1,'Siqilganda zarralar kichraymaydi, faqat bir-biriga yaqinlashadi.'],['Qaysi modda aniq hajmga ega, lekin aniq shaklga ega emas?',['Marmar','Havo','Suv'],2,'Suyuqlik idish shaklini oladi, hajmi esa o‘zgarmaydi.'],['Qattiq modda zarralari qanday joylashgan?',['Zich va tartibli','Tarqoq','Zich, lekin tartibsiz'],0,'Shuning uchun qattiq modda shaklini saqlaydi va siqilmaydi.'],['Yuklar olinsa, havo hajmi nima bo‘ladi?',['O‘sha holicha qoladi','Yana kattalashadi','Nolga teng bo‘ladi'],1,'Gaz bo‘sh joyni to‘ldirib, kengayadi.']]
+})}

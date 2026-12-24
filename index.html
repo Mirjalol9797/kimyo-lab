@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimyo laboratoriyasi</title>
+<meta name="description" content="Maktab kimyo darsliklaridagi tajribalar uchun bepul virtual laboratoriya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 3v9L4 26q-2 4 2 4h20q4 0 2-4l-8-14V3' fill='%239dbd1e' stroke='%230b5563' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.sinf{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.sinf a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;color:var(--ink);text-decoration:none;background:var(--glass);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.sinf a:hover{border-color:var(--main)}
+.sinf strong{align-self:stretch;display:grid;place-items:center;width:clamp(110px,30vw,170px);min-height:150px;background:var(--main);color:#fff;font-size:clamp(72px,18vw,110px);font-weight:900;line-height:1}
+.sinf b{display:block;font-size:24px;font-weight:900;line-height:1.15}
+.sinf span{padding:16px 16px 16px 0}
+.sinf em{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--ok)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Kimyo laboratoriyasi</h1><p>Maktab darsliklaridagi tajribalarni telefon yoki kompyuterda bajaring</p></div></header>
+<main><div class="wrap"><h2>Sinfingizni tanlang</h2><div class="sinf" id="sinf"></div></div></main>
+<script>
+/* Yangi sinf qo‘shish: papka yarating (masalan, 8) va shu ro‘yxatga bitta qator qo‘shing */
+const SINFLAR=[
+ {n:7,soni:20,text:'Moddaning tuzilishi, kislotalar va asoslar, aralashmalar'}
+];
+let ok={};try{ok=JSON.parse(localStorage.getItem('kimyo-lab')||'{}')}catch(e){}
+document.getElementById('sinf').innerHTML=SINFLAR.map(s=>{const d=Object.keys(ok).filter(k=>k.startsWith(s.n+'/')).length;
+ return `<a href="${s.n}/index.html"><strong>${s.n}</strong><span><b>${s.n}-sinf</b>${s.soni} ta tajriba. ${s.text}${d?`<em>✓ ${d} tasi bajarilgan</em>`:''}</span></a>`}).join('');
+</script>
+</body>
+</html>
