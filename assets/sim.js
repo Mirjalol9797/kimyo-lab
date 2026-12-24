@@ -28,8 +28,8 @@ const G={
   else for(let i=0;i<6;i++){const a=t*(1.3+i*.21)+i*2,e=t*(1.7-i*.13)+i;h+=`<circle cx="${(cx+Math.sin(a)*r*.62).toFixed(1)}" cy="${(cy+Math.cos(e)*r*.62).toFixed(1)}" r="${q*.95}" fill="${c}"/>`}
   return h},
  /* grafik: x,y = [min,max,qadam]; L = [{p,c,n,dash}] */
- plot({x,y,xl,yl,L,dots=[]}){const X=v=>40+(v-x[0])/(x[1]-x[0])*266,Y=v=>170-(v-y[0])/(y[1]-y[0])*146;let h=`<svg class="chart" viewBox="0 0 320 214" role="img" aria-label="${yl} va ${xl} grafigi">`;
-  for(let v=y[0];v<=y[1];v+=y[2])h+=`<path d="M40 ${Y(v)}H306" stroke="var(--line)"/><text x="35" y="${Y(v)+4}" font-size="12" text-anchor="end">${v}</text>`;
+ plot({x,y,xl,yl,L,dots=[]}){const X=v=>40+(v-x[0])/(x[1]-x[0])*266,Y=v=>170-(v-y[0])/(y[1]-y[0])*146,nn=v=>String(+v.toFixed(4)).replace('.',',');let h=`<svg class="chart" viewBox="0 0 320 214" role="img" aria-label="${yl} va ${xl} grafigi">`;
+  for(let v=y[0];v<=y[1]+1e-9;v+=y[2])h+=`<path d="M40 ${Y(v)}H306" stroke="var(--line)"/><text x="35" y="${Y(v)+4}" font-size="12" text-anchor="end">${nn(v)}</text>`;
   for(let v=x[0];v<=x[1];v+=x[2])h+=`<text x="${X(v)}" y="186" font-size="12" text-anchor="middle">${v}</text>`;
   h+=`<text x="173" y="206" font-size="12" text-anchor="middle">${xl}</text><text x="8" y="13" font-size="12">${yl}</text>`;
   for(const l of L)if(l.p.length){h+=`<polyline points="${l.p.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${l.c}" stroke-width="3" stroke-linejoin="round" ${l.dash?'stroke-dasharray="5 5"':''}/>`;const e=l.p.at(-1);if(l.n)h+=`<text x="${Math.min(304,X(e[0]))}" y="${Y(e[1])-8}" font-size="12" text-anchor="end">${l.n}</text>`}
@@ -174,4 +174,27 @@ const GAZ=C=>{const RX=[212,274,336],via=r=>r[0]=='Bromli suv'?'bromli suvdan':r
  ctl:s=>[...(C.heat?[{t:'Gorelka',b:[['h1','Yoqish',s.h,!C.ing.every(o=>s.i[o.k])],['h0','O‘chirish',!s.h]]}]:[]),{t:'Nay uchi',b:[['fr','Gugurt bilan yoqish',s.f,s.at!=2]]},...(C.xc?C.xc(s):[])],
  act(k,s,a){if(C.xa&&C.xa(k,s,a))return;if(k[0]=='h'){s.h=+k[1];a.snd(s.h?'hiss':'click');if(!s.h&&s.at>=0&&s.at<2){s.at=-1;return a.say('To‘g‘ri tartib: avval nay eritmadan chiqarildi, keyin olov o‘chdi. Aks holda eritma so‘rilib ketadi.')}return a.say(s.h?'Aralashma qizimoqda…':'Olov o‘chirildi.')}if(!this.on(s)||s.g<.2)return a.say('Hozir gaz kelmayapti.','bad');if(s.g<1){a.snd('pop');return a.say('Paq! Gaz hali havo bilan aralash edi. Biroz kutib, toza gaz kelganda yoqing.','bad')}s.f=1;s.d.f=1;a.snd('hiss');a.say(C.fl[1],'ok')},
  tasks:s=>[[C.ing.every(o=>s.i[o.k])&&s.g>=1||s.d[0]||s.d[1]||s.d.f,C.t0],...C.rec.map((r,i)=>[s.d[i],`Gazni ${via(r)} o‘tkazing`]),[s.d.f,'Gazni yoqib ko‘ring','toza gaz kelguncha kuting'],...(C.xt?C.xt(s):[])]
+ })};
+
+/* TITR — byuretka bilan titrlash uchun andoza.
+   sm: namunalar [{n, v (ekvivalent hajm, ml), q (savol), b: [[javob, to‘g‘rimi]], ok (izoh)}], tc: titrant rangi, tn: titrant nomi,
+   col(p): eritma rangi (p = quyilgan/ekvivalent), eqm: ekvivalent nuqtadagi matn, kolba: yozuv */
+const TITR=C=>{const f=v=>v.toFixed(1).replace('.',','),cl=s=>C.col(s.v/C.sm[s.i].v,s.v-C.sm[s.i].v);
+ return SIM({...C,init:()=>({i:0,v:0,r:0,L:{},A:{},e:0,ov:0}),zones:()=>({}),things:()=>[],drop(){},tap(){},
+ bg(s,t){const y=22+s.v*7.6,c=cl(s),sw=s.r?Math.sin(t*7)*3:0;let h=G.stand(80,298,284)+'<path d="M80 40H200M80 150H200" stroke="#5f7076" stroke-width="6"/>'+`<rect x="186" y="14" width="28" height="164" fill="#fff" stroke="${G.S}" stroke-width="2"/><rect x="188" y="${y}" width="24" height="${176-y}" fill="${C.tc}"/><path d="M194 178H206L202 206H198Z" fill="${C.tc}" stroke="${G.S}" stroke-width="1.5"/><rect x="184" y="182" width="32" height="7" rx="3" fill="${s.r?'#0b7a45':'#c93a1e'}" ${s.r?'transform="rotate(90 200 185)"':''}/>`;
+  for(let v=0;v<=20;v+=1)h+=`<path d="M${v%5?206:200} ${22+v*7.6}H213" stroke="#33434a" stroke-width="${v%5?.8:1.6}"/>`+(v%5?'':G.t(226,26+v*7.6,v,10));
+  if(s.r==1)h+=`<path d="M200 206V262" stroke="${C.tc}" stroke-width="4"/>`;if(s.r==2)h+=`<ellipse cx="200" cy="${208+((t*1.6)%1)*50}" rx="3" ry="4.5" fill="${C.tc}" stroke="#48585e" stroke-width=".5"/>`;
+  h+=`<g transform="translate(${sw} 0)">${G.flask(200,298,.62+.008*s.v,c,1,s.r?`<path d="M-20 -30Q0 -38 20 -30" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`:'')}</g>`;
+  /* 200 ml: kattalashtirilgan menisk */
+  const f1=v=>66+(v-s.v)*26;h+='<clipPath id="lup"><circle cx="318" cy="66" r="46"/></clipPath><g clip-path="url(#lup)"><rect x="270" y="16" width="100" height="100" fill="#fff"/><rect x="270" y="66" width="100" height="60" fill="'+C.tc+'" opacity=".75"/>'+[...Array(7)].map((_,k)=>{const v=Math.floor(s.v)-2+k;return v<0?'':`<path d="M300 ${f1(v)}H330" stroke="#33434a" stroke-width="2"/>`+G.t(345,f1(v)+4,v,12)+[1,2,3,4].map(j=>`<path d="M300 ${f1(v+j*.2)}H314" stroke="#33434a"/>`).join('')}).join('')+'<path d="M272 60Q318 72 364 60" fill="none" stroke="#12283f" stroke-width="2"/></g><circle cx="318" cy="66" r="46" fill="none" stroke="#1169cc" stroke-width="4"/>';
+  return h+G.screen(280,126,80,'ml',f(s.v))+(s.L[s.i]?`<rect x="262" y="186" width="126" height="64" rx="8" fill="#d6f5e3" stroke="#0b7a45" stroke-width="2"/>`+G.t(325,208,'V = '+f(C.sm[s.i].v)+' ml',14)+G.t(325,232,s.A[s.i]?C.sm[s.i].r:'hisoblang',13,'#0b7a45'):'')+G.lab(200,s.ov?'Oshib ketdi':C.sm[s.i].n)+G.lab(80,'Byuretka: '+C.tn)},
+ tick(s,dt,a){if(!s.r)return;const q=C.sm[s.i],o=s.v;s.v+=dt*(s.r==1?(s.w?.8:2.4):.32);if(s.v>=19.6){s.v=19.6;s.r=0}
+  if(s.r==1&&!s.w&&s.v>=q.v-2.4){s.w=1;a.say('Tomchi tushgan joyda rang sekin yo‘qolyapti: oxiri yaqin! «Tomizish»ga o‘ting.')}
+  if(o<q.v&&s.v>=q.v&&s.r==2){s.v=q.v;s.r=0;s.L={...s.L,[s.i]:1};s.K={...s.K,[s.i]:1};a.snd('pop');a.say(C.eqm+` Sarflandi: ${f(q.v)} ml.`,'ok')}
+  else if(s.v>q.v&&!s.ov&&s.r==1){s.ov=1;s.r=0;a.snd('click');a.say('Ortiqcha quyib yubordingiz: rang juda to‘q. Bunday natija hisobga olinmaydi, qaytadan boshlang.','bad')}},
+ ctl(s){const q=C.sm[s.i];return[{t:'Namuna',b:C.sm.map((x,i)=>['s'+i,(s.A[i]?'✓ ':'')+x.b0,s.i==i])},{t:'Jo‘mrak',b:[['r1','Oqizish',s.r==1,s.ov||s.L[s.i]&&s.v>=q.v],['r2','Tomizish',s.r==2,s.ov||s.L[s.i]&&s.v>=q.v],['r0','Yopish',!s.r]]},...(s.L[s.i]?[{t:q.q,b:q.b.map((b,j)=>['a'+j,b[0],s.A[s.i]&&b[1]])}]:[]),{t:'Kolba',b:[['new','Yangi namuna olish']]}]},
+ act(k,s,a){const z=()=>{s.v=0;s.r=0;s.ov=0;s.w=0};if(k[0]=='s'){s.i=+k[1];z();if(s.L[s.i])s.v=C.sm[s.i].v;a.snd('click');return a.say(C.sm[s.i].n+' olindi.')}if(k=='new'){z();s.L={...s.L,[s.i]:0};a.snd('pour');return a.say('Yangi namuna olindi, byuretka 0 gacha to‘ldirildi.')}
+  if(k[0]=='r'){s.r=+k[1];a.snd(s.r?'drip':'click');if(s.r)a.say(s.r==1?'Titrant oqmoqda, kolbani chayqatib turing…':'Tomchilar sanoqli…');else a.say('Jo‘mrak yopildi.');return}
+  const b=C.sm[s.i].b[+k[1]];if(b[1]){s.A={...s.A,[s.i]:1};a.snd('pop');a.say(C.sm[s.i].ok,'ok')}else a.say(C.no,'bad')},
+ tasks:s=>C.sm.flatMap((q,i)=>[[(s.K||{})[i],q.b0+': aniq titrlang','oxirida faqat tomizing'],[s.A[i],q.b0+': natijani hisoblang']])
  })};

@@ -1,0 +1,16 @@
+/* 29-§. Vodorod peroksid: oksidlovchi va qaytaruvchi */
+ZANJIR({id:'peroksid',bob:7,mavzu:'29',title:'Ikki yuzli peroksid',text:'Vodorod peroksid bir tajribada elektron oladi, boshqasida beradi. Ikkalasini ham o‘tkazing.',
+icon:G.icon(G.tube(80,122,98,.6,'#f3f6f8','',38)+G.tube(150,122,98,.6,'#a8590a','',38)+G.tube(220,122,98,.6,'#a01b8c','',38)),
+goal:'H₂O₂ da kislorodning oksidlanish darajasi −1. U −2 gacha tushishi (oksidlovchi) ham, 0 gacha ko‘tarilishi (qaytaruvchi) ham mumkin. Qaysi biri bo‘lishi sherigiga bog‘liq.',
+eq:[['Sulfat kislota','Muhit kislotali bo‘lsin.',Q.bottle('H₂SO₄','suyult.','#f3ecc8')],['Kaliy yodid','Qaytaruvchi, eritmasi rangsiz.',Q.bottle('KI','','#f7f7f2')],['Kaliy permanganat','Kuchli oksidlovchi, binafsha.',Q.bottle('KMnO₄','','#a01b8c')],['Vodorod peroksid','3 % li eritma.',Q.bottle('H₂O₂','3 %','#e3f2f8')],['Kraxmal','Yodni aniqlaydi: ko‘k rang.',Q.bottle('Kraxmal','','#fbfbf6')]],
+start:'Probirkada suyultirilgan sulfat kislota. KI yoki KMnO₄ qo‘shing.',s0:'h',
+st:{h:{n:'H₂SO₄ eritmasi',c:'#eff6f3'},ki:{n:'KI + H₂SO₄',c:'#f1f6ee',d:'rangsiz'},i2:{n:'Yod ajraldi',c:'#a8590a',d:'qo‘ng‘ir, H₂O₂ oksidlovchi'},kr:{n:'Yod + kraxmal',c:'#1b2a6b',d:'to‘q ko‘k'},km:{n:'KMnO₄ + H₂SO₄',c:'#a01b8c',d:'binafsha'},mn:{n:'MnSO₄ eritmasi',c:'#f3f7f8',d:'rangsiz, H₂O₂ qaytaruvchi'}},
+rg:[{k:'i',a:'KI',c:'#f7f7f2'},{k:'m',a:'KMnO₄',c:'#a01b8c'},{k:'p',a:'H₂O₂',b:'3 %',c:'#e3f2f8'},{k:'k',a:'Kraxmal',c:'#fbfbf6'}],
+e:{'h+i':['ki','Rang o‘zgarmadi. Endi peroksid qo‘shing.','KI va H₂SO₄ aralashtirildi'],'ki+p':['i2','Qo‘ng‘ir rang: yodid yodga oksidlandi! H₂O₂ elektron oldi.','H₂O₂ + 2KI + H₂SO₄ = I₂ + K₂SO₄ + 2H₂O'],'i2+k':['kr','To‘q ko‘k rang: yod borligi isbotlandi.','I₂ + kraxmal → ko‘k birikma'],'h+m':['km','Binafsha eritma tayyor. Endi peroksid qo‘shing.','KMnO₄ va H₂SO₄ aralashtirildi'],'km+p':['mn','Rang yo‘qoldi, kislorod pufakchalari chiqdi! Bu safar H₂O₂ elektron berdi.','2KMnO₄ + 5H₂O₂ + 3H₂SO₄ = 2MnSO₄ + 5O₂↑ + K₂SO₄ + 8H₂O','#ffffff']},
+no:{'h+p':'Kislotaning o‘zi bilan reaksiya sezilmaydi. Avval KI yoki KMnO₄ qo‘shing.','ki+k':'Kraxmal ko‘karmadi: hali erkin yod yo‘q.','ki+m':'Bu aralashma chalkashtiradi. Yangi probirka oling.'},
+vz:{'h+i':'Kislotaga KI qo‘shing','ki+p':'Unga H₂O₂ qo‘shing','i2+k':'Yodni kraxmal bilan isbotlang','h+m':'Yangi probirkada kislotaga KMnO₄ qo‘shing','km+p':'Unga H₂O₂ qo‘shing'},
+hint:'Ikkinchi tajriba uchun «Boshidan boshlash»ni bosing.',
+big:'KI bilan H₂O₂ oksidlovchi, KMnO₄ bilan esa qaytaruvchi',pic:['ki','i2','kr','km','mn'],
+res:'<table><tr><th>Sherigi</th><th>Kislorod</th><th>H₂O₂ kim?</th></tr><tr><td>KI</td><td>−1 → −2</td><td><b>oksidlovchi</b></td></tr><tr><td>KMnO₄</td><td>−1 → 0</td><td><b>qaytaruvchi</b></td></tr></table>',
+qs:[['H₂O₂ da kislorodning oksidlanish darajasi qancha?',['−2','−1','0'],1,'Shuning uchun u ikki tomonga o‘zgara oladi.'],['KI bilan reaksiyada H₂O₂ …',['elektron oladi','elektron beradi','o‘zgarmaydi'],0,'Kislorod −2 gacha qaytariladi.'],['KMnO₄ bilan reaksiyada qaysi gaz chiqadi?',['Vodorod','Xlor','Kislorod'],2,'Kislorod −1 dan 0 gacha oksidlanadi.'],['Kraxmal nima uchun kerak?',['Yodni aniqlash','Muhitni o‘zgartirish','Gazni yutish'],0,'Yod kraxmalni ko‘kartiradi.']]
+});
