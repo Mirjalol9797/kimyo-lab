@@ -1,0 +1,15 @@
+/* 2.9. Etilenning olinishi va xossalari */
+GAZ({id:'etilen',bob:2,mavzu:'2.9',title:'Etilen olish va xossalari',text:'Spirt va sulfat kislotadan etilen oling, uni bromli suv va permanganatdan o‘tkazing.',
+icon:G.icon(G.flask(70,122,.35,'#8a6a3a',1.05,G.bub(0,20,-6,-34,9,1))+'<path d="M70 34V16H170V96" fill="none" stroke="#6f8d96" stroke-width="6"/>'+G.tube(170,122,94,.6,'#f7d9b0','',40)+G.tube(235,122,94,.6,'#a3188f','',40)),
+goal:'Etanol konsentrlangan sulfat kislota bilan qizdirilganda suvini yo‘qotib, etilenga aylanadi. Etilenda qo‘shbog‘ bor, uni ikki reaktiv bilan isbotlaymiz.',
+eq:[['Etil spirt','2–3 ml.',Q.bottle('Etanol','','#eef7f0')],['Sulfat kislota','Konsentrlangan, 6–9 ml. Suvni tortib oladi.',Q.bottle('H₂SO₄','kons.','#f3ecd8')],['Toza qum','Bir tekis qaynashi uchun.',Q.spoon('#e6cf8a')],['Bromli suv','To‘q sariq.',Q.bottle('Br₂','suvda','#f0932b')],['Kaliy permanganat','Kislotali eritma.',Q.bottle('KMnO₄','','#a3188f')]],
+warn:'Aralashma juda qizib, sachrashi mumkin. Spirtga kislota ohista, sovitib quyiladi. Bu ishni o‘qituvchi bajaradi.',
+start:'Kolbaga qum, spirt va sulfat kislota soling.',heat:1,top:166,t0:'Aralashma tayyorlab, etilen oling',
+ing:[{k:'qu',x:36,svg:G.spoon('#e6cf8a'),box:[-18,-28,48,34],t:'Qum',dx:14},{k:'sp',x:130,svg:G.bottle(0,0,'Etanol','','#eef7f0'),t:''},{k:'ki',x:206,svg:G.bottle(0,0,'H₂SO₄','kons.','#f3ecd8'),t:''}],
+chk:(k,s)=>k=='ki'&&!s.i.sp?'Avval spirtni quying, kislota esa unga ohista qo‘shiladi.':k!='qu'&&!s.i.qu?'Avval toza qum soling: u suyuqlik sachrashining oldini oladi.':0,
+gen(s,t,on){const l=(s.i.sp?.16:0)+(s.i.ki?.2:0);return G.burner(85,300,s.h?.8:0,t)+G.tripod(85,300,100,62)+G.flask(85,236,l,mixc('#f3ecd2','#7a5426',s.i.ki?s.g*.8:0),.85,(s.i.qu?G.pile(0,-1,18,6,'#e6cf8a','#a88f4a'):'')+(on?G.bub(0,20,-6,-26,10,t*1.4):''))+'<rect x="74" y="160" width="22" height="9" rx="2" fill="#b98a55"/>'+G.lab(85,'C₂H₅OH + H₂SO₄')},
+rec:[['Bromli suv','#f0932b','#f3f6f6','To‘q sariq rang yo‘qoldi: etilen bromni biriktirdi — dibrometan hosil bo‘ldi.'],['KMnO₄','#a3188f','#f0f4f5','Binafsha rang yo‘qoldi: etilen oksidlandi.']],
+fl:['#ffd23c','Etilen yorqin sariq alanga bilan yondi: unda uglerod ulushi metandagidan ko‘p.',0],
+result:()=>`<p class="big">Etilen bromli suv va permanganatni rangsizlantiradi, yorqin alanga berib yonadi</p>${G.rx([['C₂H₅OH','etanol']],[['C₂H₄','etilen'],['H₂O','kislota tortib oladi']])}<div class="note">CH₂=CH₂ + Br₂ = CH₂Br–CH₂Br<br>5C₂H₄ + 12KMnO₄ + 18H₂SO₄ = 10CO₂ + 6K₂SO₄ + 12MnSO₄ + 28H₂O<br>C₂H₄ + 3O₂ = 2CO₂ + 2H₂O</div><div class="note">Etilen mevalar pishishini tezlashtiradi: pishgan olma yonidagi banan tezroq sarg‘ayadi.</div>`,
+qs:[['Sulfat kislota bu yerda nima qiladi?',['Spirtdan suvni tortib oladi','Etilenni yoqadi','Eritmani sovitadi'],0,'Bu reaksiya degidratatsiya deyiladi.'],['Bromli suv nega rangsizlandi?',['Suyultirildi','Brom qo‘shbog‘ga birikdi','Bug‘lanib ketdi'],1,'1,2-dibrometan rangsiz.'],['Etilenning formulasi qaysi?',['C₂H₆','C₂H₂','C₂H₄'],2,'Unda bitta qo‘shbog‘ bor.'],['Qum nima uchun solinadi?',['Bir tekis qaynashi uchun','Rang berish uchun','Gazni yutish uchun'],0,'Suyuqlik sachramaydi.']]
+});

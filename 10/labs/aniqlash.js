@@ -1,0 +1,13 @@
+/* 3.23. Uchta rangsiz eritmani aniqlash */
+PROBA({id:'aniqlash',bob:3,mavzu:'3.23',title:'Uchta rangsiz eritma',text:'Qaysi probirkada sirka kislota, glitserin va glyukoza bor? Yangi reaktivlarsiz toping.',
+icon:G.icon([1,2,3].map(i=>G.tube(i*75,122,104,.6,'#d9ebf2','',44)+G.t(i*75,96,'?',30,'#1169cc')).join('')),
+goal:'Uchala eritma bir xil ko‘rinadi. Kislotani indikator, ko‘p atomli spirtni sovuq Cu(OH)₂, aldegid guruhini esa shu aralashmani qizdirish ko‘rsatadi.',
+eq:[['3 ta raqamlangan probirka','Tartibi noma’lum.',Q.tube],['Universal indikator','Kislotada qizaradi.',Q.bottle('Univ.','indikator','#8fc46a')],['Mis (II) gidroksid','Yangi tayyorlangan.',Q.bottle('Cu(OH)₂','sovuq','#7fc0ea')],['Spirt lampasi','Qizdirish uchun.',Q.burner]],
+start:'Istalgan probirkaga indikator tomizing.',
+sm:[{k:'si',n:'Sirka k-ta',c:'#eaf3f7',hid:1},{k:'gl',n:'Glitserin',c:'#eaf3f7',hid:1},{k:'gk',n:'Glyukoza',c:'#eaf3f7',hid:1}],
+rg:[{k:'u',a:'Univ.',b:'indikator',c:'#8fc46a'},{k:'c',a:'Cu(OH)₂',b:'sovuq',c:'#7fc0ea'},{k:'q',a:'Cu(OH)₂',b:'qizdirib',c:'#7fc0ea',heat:1}],
+r:(m,g)=>({siu:['#e0503c',0,0,'indikator qizardi: kislota!','qizil'],glu:['#b8d06a',0,0,'yashil-sariq: muhit neytral.','neytral'],gku:['#b8d06a',0,0,'yashil-sariq: muhit neytral.','neytral'],sic:['#8fd0ee',0,0,'cho‘kma eridi, och ko‘k mis atsetat eritmasi.','och ko‘k eritma'],glc:['#2436c8',0,0,'to‘q ko‘k eritma: –OH guruhlari ko‘p.','to‘q ko‘k eritma'],gkc:['#2436c8',0,0,'to‘q ko‘k eritma: –OH guruhlari ko‘p.','to‘q ko‘k eritma'],siq:['#8fd0ee',0,0,'och ko‘k rang o‘zgarmadi.','och ko‘k qoldi'],glq:['#2436c8',0,0,'qizdirilganda ham to‘q ko‘k: aldegid guruhi yo‘q.','to‘q ko‘k qoldi'],gkq:['#f2e2d8','#c0392b',0,'avval sariq, keyin qizil cho‘kma: aldegid guruhi bor!','qizil cho‘kma']})[m+g],
+need:[],opts:[['si','Sirka kislota'],['gl','Glitserin'],['gk','Glyukoza']],
+big:'Uch sinov — uch xil javob',res:'<table><tr><th>Modda</th><th>Guruhi</th><th>Belgisi</th></tr><tr><td><b>Sirka kislota</b></td><td>–COOH</td><td>indikator qizaradi</td></tr><tr><td><b>Glitserin</b></td><td>–OH (3 ta)</td><td>to‘q ko‘k eritma, qizdirilsa ham o‘zgarmaydi</td></tr><tr><td><b>Glyukoza</b></td><td>–OH va –CHO</td><td>to‘q ko‘k, qizdirilsa qizil cho‘kma</td></tr></table>',
+qs:[['Glitserin va glyukozani nima farqlaydi?',['Indikator','Cu(OH)₂ bilan qizdirish','Rangi'],1,'Faqat glyukoza qizil cho‘kma beradi.'],['Kislotani qaysi reaktiv ko‘rsatdi?',['Universal indikator','Yod','Kraxmal'],0,'Kislotali muhitda qizil.'],['Sovuq Cu(OH)₂ ikkita probirkada to‘q ko‘k rang berdi. Nega?',['Ikkalasi kislota','Ikkalasi tuz','Ikkalasida ham bir nechta –OH guruhi bor'],2,'Glitserin va glyukoza.'],['Eng kam nechta sinov yetadi?',['Bitta','Ikkita','To‘rtta'],1,'Indikator va Cu(OH)₂ bilan qizdirish.']]
+});

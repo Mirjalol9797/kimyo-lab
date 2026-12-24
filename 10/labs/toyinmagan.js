@@ -1,0 +1,13 @@
+/* 2.8. To‘yingan va to‘yinmagan uglevodorodlarni farqlash */
+PROBA({id:'toyinmagan',bob:2,mavzu:'2.8',title:'Qo‘shbog‘ bormi?',text:'Bromli suv va permanganat qaysi moddada rangini yo‘qotadi?',
+icon:G.icon([['#f0932b',60],['#eef5f7',120],['#a3188f',180],['#efe3cf',240]].map((a,i)=>G.tube(a[1],122,104,.65,a[0],i==3?G.pile(0,-4,14,18,'#6b3f1e','#33241a'):'',38)).join('')),
+goal:'Qo‘shbog‘ yoki uchbog‘ oson uziladi va bromni biriktirib oladi. Shuning uchun to‘yinmagan moddalar bromli suv va permanganatni rangsizlantiradi. №1 va №2 da qanday modda borligini toping.',
+eq:[['Geksan','C₆H₁₄ — alkan.',Q.tube],['Geksen-1','C₆H₁₂ — alken.',Q.tube],['Geksin-1','C₆H₁₀ — alkin.',Q.tube],['Benzol','C₆H₆ — aromatik.',Q.tube],['Bromli suv','To‘q sariq.',Q.bottle('Br₂','suvda','#f0932b')],['Kaliy permanganat','Binafsharang.',Q.bottle('KMnO₄','','#a3188f')]],
+warn:'Uglevodorodlar yonuvchan, benzol va brom esa zaharli. Mo‘rili shkafda ishlanadi.',start:'Geksanga bromli suv tomizing.',
+sm:[{k:'an',n:'Geksan',c:'#eef4f7'},{k:'en',n:'Geksen-1',c:'#eef4f7'},{k:'in',n:'Geksin-1',c:'#eef4f7'},{k:'ar',n:'Benzol',c:'#eef4f7'},{k:'xan',n:'Pentan',c:'#eef4f7',hid:1},{k:'xen',n:'Penten-1',c:'#eef4f7',hid:1}],
+rg:[{k:'b',a:'Br₂',b:'suvda',c:'#f0932b'},{k:'m',a:'KMnO₄',c:'#a3188f'}],
+r:(m,g)=>{const u=/en$|in$/.test(m);return g=='b'?(u?['#eef5f7',0,0,'to‘q sariq rang yo‘qoldi: brom karrali bog‘ga birikdi!','rangsizlandi']:['#f3b06a',0,0,m=='ar'?'rang saqlandi: benzol halqasi mustahkam, brom birikmaydi.':'rang saqlandi: qo‘shbog‘ yo‘q.','rang yo‘qolmadi']):(u?['#efe6d6','#6b3f1e',0,'binafsha rang yo‘qolib, qo‘ng‘ir MnO₂ cho‘kdi.','qo‘ng‘ir cho‘kma']:['#b04aa0',0,0,'binafsha rang saqlandi.','rang yo‘qolmadi'])},
+need:['an+b','an+m','en+b','en+m','in+b','ar+b','ar+m'],ask:'Geksan, geksen va benzolni ikkala reaktiv bilan, geksinni brom bilan sinang',opts:[['xan','To‘yingan'],['xen','To‘yinmagan']],
+big:'Qo‘shbog‘ va uchbog‘ bromli suvni rangsizlantiradi, alkan va benzol — yo‘q',res:'<div class="note">C₄H₉–CH=CH₂ + Br₂ = C₄H₉–CHBr–CH₂Br<br>Kungaboqar moyida ham qo‘shbog‘lar bor, u ham bromli suvni rangsizlantiradi.</div>',
+qs:[['Bromli suvni qaysi modda rangsizlantiradi?',['Geksan','Geksen','Benzol'],1,'Unda C=C qo‘shbog‘ bor.'],['Benzol nega bromli suvni rangsizlantirmaydi?',['Uning halqasi juda mustahkam','U qattiq modda','Unda uglerod yo‘q'],0,'π-elektronlar butun halqaga taqsimlangan.'],['Permanganat rangsizlanganda qanday cho‘kma tushdi?',['AgCl','Cu(OH)₂','MnO₂'],2,'Qo‘ng‘ir marganes (IV) oksid.'],['Etanni etendan qanday farqlaymiz?',['Hidlab','Bromli suvdan o‘tkazib','Rangiga qarab'],1,'Faqat eten rangsizlantiradi.']]
+});
