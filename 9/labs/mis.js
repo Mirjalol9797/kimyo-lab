@@ -1,0 +1,15 @@
+/* 28-§, 12-laboratoriya ishi. Misning bir-biriga aylanadigan birikmalari */
+ZANJIR({id:'mis',bob:4,mavzu:'28',title:'Misning o‘zgarishlari',text:'Ko‘k eritmadan ko‘k cho‘kma, undan qora kukun, undan qizil mis oling va boshlang‘ich moddaga qayting.',
+icon:G.icon([['#5cb8ea',0,45],['#d6edf6','#2f8fd8',115],['#e6eef2','#22282b',185],['#e6eef2','#c4622c',255]].map(a=>G.tube(a[2],122,104,.6,a[0],a[1]?G.pile(0,-4,15,28,a[1],'#48585e'):'',38)).join('')),
+goal:'Misning bir birikmasidan boshqasini ketma-ket hosil qilamiz. Har bir bosqichni rang o‘zgarishidan bilib olasiz.',
+eq:[['Mis (II) sulfat','Ko‘k eritma.',Q.bottle('CuSO₄','','#5cb8ea')],['Natriy gidroksid','Cho‘kma hosil qiladi.',Q.bottle('NaOH','','#dfe4f7')],['Sulfat kislota','Suyultirilgan.',Q.bottle('H₂SO₄','suyult.','#f3ecd8')],['Vodorod','CuO dan misni qaytaradi.',Q.bottle('H₂','gaz','#f4f8fa')],['Gorelka','Qizdirish uchun.',Q.burner]],
+warn:'Vodorod havo bilan aralashsa portlaydi. Bu bosqichni faqat o‘qituvchi bajaradi.',
+start:'CuSO₄ eritmasiga natriy gidroksid quying.',s0:'S',
+st:{S:{n:'CuSO₄ eritmasi',c:'#5cb8ea',d:'ko‘k eritma'},O:{n:'Cu(OH)₂',c:'#d6edf6',p:'#2f8fd8',d:'ko‘k cho‘kma'},K:{n:'CuO',c:'#e6eef2',p:'#22282b',d:'qora kukun'},M:{n:'Cu',c:'#f4f8fa',p:'#c4622c',d:'qizil mis'}},
+rg:[{k:'na',a:'NaOH',c:'#dfe4f7'},{k:'hs',a:'H₂SO₄',b:'suyult.',c:'#f3ecd8'},{k:'h2',a:'H₂',b:'qizdirib',c:'#f4f8fa',heat:1},{k:'q',a:'Qizdirish',btn:1,heat:1}],
+e:{'S+na':['O','Ko‘k iviq cho‘kma — mis (II) gidroksid tushdi.','CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄'],'O+q':['K','Ko‘k cho‘kma qorayib ketdi: mis (II) oksid hosil bo‘ldi.','Cu(OH)₂ = CuO + H₂O','#ffffff'],'K+hs':['S','Qora kukun eridi, yana ko‘k eritma!','CuO + H₂SO₄ = CuSO₄ + H₂O'],'O+hs':['S','Cho‘kma kislotada eridi: Cu(OH)₂ — asos.','Cu(OH)₂ + H₂SO₄ = CuSO₄ + 2H₂O'],'K+h2':['M','Qora kukun qizardi: oksiddan toza mis ajraldi!','CuO + H₂ = Cu + H₂O','#ffffff']},
+no:{'O+na':'Cu(OH)₂ ortiqcha ishqorda erimaydi.','M+hs':'Mis suyultirilgan sulfat kislotada erimaydi: u vodoroddan keyin turadi. «Boshidan boshlash»ni bosing.','S+hs':'Eritma o‘zgarmadi: unda sulfat allaqachon bor.','S+q':'Eritma isidi, lekin rangi o‘zgarmadi.'},
+vz:{'S+na':'CuSO₄ dan Cu(OH)₂ oling','O+q':'Cu(OH)₂ ni qizdirib CuO oling','K+hs':'CuO ni kislotada eritib CuSO₄ ga qayting','O+hs':'Cu(OH)₂ ni kislotada eriting','K+h2':'CuO dan toza mis oling'},
+big:'CuSO₄ → Cu(OH)₂ → CuO → Cu: rang har bosqichda o‘zgaradi',pic:['S','O','K','M'],
+qs:[['Cu(OH)₂ qizdirilganda nega qorayadi?',['Kuyib kul bo‘ladi','CuO hosil bo‘ladi','Mis ajraladi'],1,'Suv chiqib ketadi, qora mis (II) oksid qoladi.'],['CuO + H₂ reaksiyasida vodorod nima qiladi?',['Misni qaytaradi','Misni oksidlaydi','Katalizator bo‘ladi'],0,'Vodorod kislorodni tortib oladi.'],['Mis suyultirilgan sulfat kislotada erimaydi. Nega?',['Kislota kuchsiz','Mis yumshoq','Mis faollik qatorida vodoroddan keyin turadi'],2,'U vodorodni siqib chiqara olmaydi.'],['Mis kuporosining formulasi qaysi?',['CuCl₂','CuSO₄·5H₂O','Cu₂O'],1,'Ko‘k rangli kristallgidrat.']]
+});

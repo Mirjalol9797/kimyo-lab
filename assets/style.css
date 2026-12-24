@@ -109,3 +109,4 @@ td i{display:inline-block;width:100%;max-width:90px;height:22px;border-radius:4p
 @keyframes tom{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(58px);opacity:1}}
 @media(max-width:700px){.wip{grid-template-columns:1fr}}
 .scroll{overflow-x:auto}.scroll table{font-size:14px}.scroll td,.scroll th{padding:6px}
+.bar i{min-width:max-content;box-sizing:border-box}.scroll+table,.bars+table,.note+table{margin-top:14px}

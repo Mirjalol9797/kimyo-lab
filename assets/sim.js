@@ -135,3 +135,23 @@ const PROBA=C=>{const n=C.sm.length,X=i=>400/n*(i+.5),W=n>5?26:30,m=C.rg.length,
  side:s=>'<h3>Kuzatishlar</h3><div class="scroll">'+tab(s)+'</div>',
  result:s=>`<p class="big">${C.big}</p><div class="scroll">${tab(s)}</div>${C.res||''}`
  })};
+
+/* ZANJIR — bitta probirkada ketma-ket o‘zgarishlar uchun andoza.
+   st: holatlar {k:{n,c,p}} (nomi, eritma rangi, cho‘kma), rg: reaktivlar {k,a,b,c,btn}, e: {'holat+reaktiv':[yangi holat, matn, tenglama, gaz rangi]}, s0: boshlang‘ich holat */
+const ZANJIR=C=>{const m=C.rg.filter(r=>!r.btn),RX=j=>400/m.length*(j+.5),bt=C.rg.filter(r=>r.btn),K=Object.keys(C.e).filter(k=>!(C.opt||[]).includes(k)),nm=k=>{const r=C.rg.find(r=>r.k==k);return r.t||r.a};
+ const old=(s,p)=>{const a=C.st[s.from],b=C.st[s.k];return[mixc(a.c,b.c,p),a.p,b.p]};
+ const eq=k=>`<b>${C.st[k.split('+')[0]].n}</b> + ${nm(k.split('+')[1])}`;
+ return SIM({...C,init:()=>({k:C.s0,from:C.s0,p:1,d:{},q:0}),zones:()=>({t:[130,130,270,300]}),
+ things:()=>m.map((r,j)=>({k:r.k,x:RX(j),y:96,box:[-28,-58,28,24],to:['t'],auto:'t',svg:G.bottle(0,0,r.a,r.b||'',r.c)})),
+ bg(s,t){const[c,p0,p1]=old(s,s.p),e=C.e[s.q],hot=e&&s.p<1&&C.rg.find(r=>r.k==s.q.split('+')[1]).heat,sed=(p,o)=>p&&o>.02?`<path d="M-27 -70H27V-28A27 27 0 0 1 -27 -28Z" fill="${p}" opacity="${.35*o}"/><path d="M-27 ${-28-24*o}q7 -5 13.500 0t13.500 0t13.500 0t13.500 0V-28A27 27 0 0 1 -27 -28Z" fill="${p}" stroke="#48636c" stroke-width="1" opacity="${o}"/>`:'';
+  return G.shelf(6,388,96)+(hot?G.flame(200,304,1,t):'')+G.tube(200,288,150,.5,c,'',56)+`<g transform="translate(200 288)">${sed(p0,p0==p1?1:1-s.p)}${p0==p1?'':sed(p1,s.p)}</g>`+(e&&e[3]&&s.p<1?`<g transform="translate(200 288)">${G.bub(0,22,-14,-72,12,t)}</g>`+G.steam(200,136,9,t,e[3],24,40):'')+G.lab(200,C.st[s.k].n)},
+ fg(s,t,a){const p=a.p('dr');if(p==null)return'';const r=C.rg.find(r=>r.k==s.now);return[0,1,2,3].map(k=>{const u=p*2.4-k*.35;return u>0&&u<1?`<ellipse cx="200" cy="${132+u*80}" rx="3.500" ry="5" fill="${r.c||'#fff'}" stroke="#48636c" stroke-width=".7"/>`:''}).join('')},
+ drop(k,z,s,a){if(a.busy()||s.p<1)return a.say('Kuting, reaksiya ketmoqda.');const q=s.k+'+'+k,e=C.e[q];if(!e)return a.say((C.no&&C.no[q])||`${C.st[s.k].n}: ${nm(k)} bilan ko‘zga ko‘rinadigan o‘zgarish bo‘lmaydi.`,'bad');s.now=k;const go=()=>{s.from=s.k;s.k=e[0];s.q=q;s.p=0;s.d[q]=1;if(e[3])a.snd('fizz');a.say(e[1],'ok')};if(C.rg.find(r=>r.k==k).btn){a.snd('hiss');go()}else{a.snd('drip');a.say(`${nm(k)} qo‘shilmoqda…`);a.run('dr',900,go)}},
+ tap(k,s,a){a.say(`Probirkada: ${C.st[s.k].n}. Reaktivni shu yerga olib keling.`)},
+ tick(s,dt){if(s.p<1)s.p=Math.min(1,s.p+dt/2)},
+ ctl:s=>[...(bt.length?[{t:'Amal',b:bt.map(r=>[r.k,r.a,0,s.p<1])}]:[]),{t:'Probirka',b:[['new','Boshidan boshlash',0,s.p<1]]}],
+ act(k,s,a){if(k!='new')return this.drop(k,'t',s,a);if(a.busy())return;Object.assign(s,{k:C.s0,from:C.s0,p:1,q:0});a.say(`Yangi probirka: ${C.st[C.s0].n}.`)},
+ tasks:s=>K.map(k=>[s.d[k],C.vz&&C.vz[k]?C.vz[k]:`${C.st[k.split('+')[0]].n}: ${nm(k.split('+')[1])}`]),
+ side(s){const L=Object.keys(s.d);return L.length?`<h3>Tenglamalar</h3>${L.map(k=>`<div class="note">${C.e[k][2]}</div>`).join('')}`:''},
+ result:s=>`<p class="big">${C.big}</p><div class="pics">${C.pic.map(k=>`<div>${G.svg('-60 -124 120 130',G.tube(0,0,116,.55,C.st[k].c,C.st[k].p?`<path d="M-22 -56H22V-23A22 22 0 0 1 -22 -23Z" fill="${C.st[k].p}"/>`:'',46))}${C.st[k].n}<small>${C.st[k].d||''}</small></div>`).join('')}</div>${K.map(k=>`<div class="note">${eq(k)}<br>${C.e[k][2]}</div>`).join('')}${C.res||''}`
+ })};
