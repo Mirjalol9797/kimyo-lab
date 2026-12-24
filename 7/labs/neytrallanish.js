@@ -1,6 +1,6 @@
 /* 5.5-mavzu. Neytrallanish reaksiyasi */
 LAB({id:'neytrallanish',bob:5,mavzu:'5.5',title:'Neytrallanish reaksiyasi',text:'Kislotaga ishqor qo‘shing va pH aynan 7 bo‘lganda to‘xtang.',
- icon:'<path d="M0 126h300v24H0z" fill="#75563d"/><path d="M196 8v116M120 122h92" stroke="#7d9097" stroke-width="7"/><path d="M142 34h56" stroke="#5f7076" stroke-width="6"/><rect x="142" y="4" width="14" height="42" fill="#c9dcf3" stroke="#6f8d96" stroke-width="2"/><path d="M138 50h22" stroke="#c93a1e" stroke-width="7" stroke-linecap="round"/><path d="M141 62v12l-30 40q-4 6 4 6h68q8 0 4-6l-30-40V62" fill="#f7fcfd" stroke="#6f8d96" stroke-width="3"/><path d="M125 96h48l12 17q3 5-3 5h-66q-6 0-3-5z" fill="#9dbd1e"/><g stroke="#6f8d96" stroke-width="2"><circle cx="40" cy="60" r="17" fill="#c62f1f"/><circle cx="82" cy="60" r="17" fill="#e38428"/><circle cx="240" cy="60" r="17" fill="#4c9a4a"/><circle cx="278" cy="60" r="17" fill="#2c3285"/></g>',
+ icon:'<path d="M0 126h300v24H0z" fill="#a9622e"/><path d="M196 8v116M120 122h92" stroke="#7d9097" stroke-width="7"/><path d="M142 34h56" stroke="#5f7076" stroke-width="6"/><rect x="142" y="4" width="14" height="42" fill="#c9dcf3" stroke="#6f8d96" stroke-width="2"/><path d="M138 50h22" stroke="#c93a1e" stroke-width="7" stroke-linecap="round"/><path d="M141 62v12l-30 40q-4 6 4 6h68q8 0 4-6l-30-40V62" fill="#f7fcfd" stroke="#6f8d96" stroke-width="3"/><path d="M125 96h48l12 17q3 5-3 5h-66q-6 0-3-5z" fill="#9dbd1e"/><g stroke="#6f8d96" stroke-width="2"><circle cx="40" cy="60" r="17" fill="#c62f1f"/><circle cx="82" cy="60" r="17" fill="#e38428"/><circle cx="240" cy="60" r="17" fill="#4c9a4a"/><circle cx="278" cy="60" r="17" fill="#2c3285"/></g>',
 mount(app,{steps,save,done,saved}){
 const QS=[
  {q:'pH qiymati 7 ga teng bo‘lgan eritma muhiti qanday?',o:['Kislotali','Neytral','Ishqoriy'],a:1,why:'pH = 7 — neytral, 7 dan kichik — kislotali, 7 dan katta — ishqoriy.'},
@@ -49,17 +49,17 @@ const BUL={ind:'#2c7a4b',acid:'#c93a1e'},LIQ={ind:'#7fc241',acid:'#cfe9f2'};
 
 function magn(){ /* byuretka shkalasi */
  const v=st.b*DROP,X=302,Y=8,W=90,H=92,cy=Y+54,k=26;
- let h=`<clipPath id="mg"><rect x="${X}" y="${Y+16}" width="${W}" height="${H-17}" rx="8"/></clipPath><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="#0b5563" stroke-width="2"/><text x="${X+W/2}" y="${Y+12}" font-size="8.5" text-anchor="middle" font-weight="900" fill="#0b5563">BYURETKA, ml</text><g clip-path="url(#mg)"><path d="M${X+32} ${cy-4}Q${X+55} ${cy+4} ${X+78} ${cy-4}V${Y+H}H${X+32}Z" fill="#c9dcf3"/>`;
+ let h=`<clipPath id="mg"><rect x="${X}" y="${Y+16}" width="${W}" height="${H-17}" rx="8"/></clipPath><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="#1169cc" stroke-width="2"/><text x="${X+W/2}" y="${Y+12}" font-size="8.5" text-anchor="middle" font-weight="900" fill="#1169cc">BYURETKA, ml</text><g clip-path="url(#mg)"><path d="M${X+32} ${cy-4}Q${X+55} ${cy+4} ${X+78} ${cy-4}V${Y+H}H${X+32}Z" fill="#c9dcf3"/>`;
  for(let t=Math.floor((v-1.7)*10);t<=(v+1.7)*10;t++){if(t<0||t>500)continue;const y=cy+(t/10-v)*k,m=t%10==0;
   h+=`<path d="M${X+32} ${y}h${m?20:t%5==0?14:8}" stroke="#48636c" stroke-width="${m?1.6:.9}"/>`;if(m)h+=`<text x="${X+28}" y="${y+4}" font-size="12" text-anchor="end" font-weight="900" fill="#10262c">${t/10}</text>`}
  return h+`<path d="M${X+32} ${Y+14}V${Y+H}M${X+78} ${Y+14}V${Y+H}" stroke="#6f8d96" stroke-width="1.6"/></g>`}
 
 function scene(now){
  const p=pH(st.mix),v=st.b*DROP,F=P.flask;
- let h='<rect width="400" height="340" fill="#e6eef0"/>';
- for(let y=20;y<T;y+=40)h+=`<path d="M0 ${y}H400" stroke="#d6e2e5"/>`;
- for(let x=20;x<400;x+=40)h+=`<path d="M${x} 0V${T}" stroke="#d6e2e5"/>`;
- h+=`<rect y="${T}" width="400" height="40" fill="#75563d"/><rect y="${T-1}" width="400" height="4" fill="#9b7656"/><rect x="8" y="135" width="126" height="6" rx="2" fill="#9b7656"/>`;
+ let h='<rect width="400" height="340" fill="#dff4ff"/>';
+ for(let y=20;y<T;y+=40)h+=`<path d="M0 ${y}H400" stroke="#c4e8fb"/>`;
+ for(let x=20;x<400;x+=40)h+=`<path d="M${x} 0V${T}" stroke="#c4e8fb"/>`;
+ h+=`<rect y="${T}" width="400" height="40" fill="#a9622e"/><rect y="${T-1}" width="400" height="4" fill="#e29a55"/><rect x="8" y="135" width="126" height="6" rx="2" fill="#e29a55"/>`;
  h+=bottle(38,'Indikator','universal','#cfe3a5')+bottle(98,'Kislota','HCl','#dcedf3');
  /* shtativ va byuretka */
  h+=`<rect x="160" y="294" width="118" height="7" rx="2" fill="#5f7076"/><rect x="262" y="10" width="6" height="286" fill="#7d9097"/><rect x="${BX-10}" y="60" width="72" height="6" rx="2" fill="#5f7076"/><rect x="${BX-12}" y="55" width="24" height="16" rx="3" fill="#5f7076"/>`;

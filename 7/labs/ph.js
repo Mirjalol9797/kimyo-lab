@@ -1,7 +1,7 @@
 /* 5.4-mavzu. Eritmalarning pH qiymatini universal indikator qog‘ozi va pH metr bilan aniqlash.
    pH qiymatlari darslikdagi 5.17-rasmdan olingan. */
 LAB({id:'ph',bob:5,mavzu:'5.4',title:'Eritmalarning pH qiymati',text:'Limon, soda, tish pastasi: indikator qog‘ozi bilan qaysi biri kislotali ekanini toping.',
- icon:PH.map((c,i)=>`<rect x="${i*20}" width="20.5" height="50" fill="${c}"/><text x="${i*20+10}" y="32" font-size="14" font-weight="900" text-anchor="middle" fill="${i>3&&i<9?'#10262c':'#fff'}">${i}</text>`).join('')+'<path d="M0 132h300v18H0z" fill="#75563d"/><g stroke="#6f8d96" stroke-width="3" fill="#f7fcfd"><path d="M36 72v52q0 7 7 7h44q7 0 7-7V72M121 72v52q0 7 7 7h44q7 0 7-7V72M206 72v52q0 7 7 7h44q7 0 7-7V72"/></g><path d="M38 92h54v36H38z" fill="#f3e58a"/><path d="M123 92h54v36h-54z" fill="#cfe9f2"/><path d="M208 92h54v36h-54z" fill="#e9f1f0"/><g stroke="#48636c"><rect x="58" y="58" width="14" height="52" fill="#d4461f"/><rect x="143" y="58" width="14" height="52" fill="#9dbd1e"/><rect x="228" y="58" width="14" height="52" fill="#4c9a4a"/></g>',
+ icon:PH.map((c,i)=>`<rect x="${i*20}" width="20.5" height="50" fill="${c}"/><text x="${i*20+10}" y="32" font-size="14" font-weight="900" text-anchor="middle" fill="${i>3&&i<9?'#10262c':'#fff'}">${i}</text>`).join('')+'<path d="M0 132h300v18H0z" fill="#a9622e"/><g stroke="#6f8d96" stroke-width="3" fill="#f7fcfd"><path d="M36 72v52q0 7 7 7h44q7 0 7-7V72M121 72v52q0 7 7 7h44q7 0 7-7V72M206 72v52q0 7 7 7h44q7 0 7-7V72"/></g><path d="M38 92h54v36H38z" fill="#f3e58a"/><path d="M123 92h54v36h-54z" fill="#cfe9f2"/><path d="M208 92h54v36h-54z" fill="#e9f1f0"/><g stroke="#48636c"><rect x="58" y="58" width="14" height="52" fill="#d4461f"/><rect x="143" y="58" width="14" height="52" fill="#9dbd1e"/><rect x="228" y="58" width="14" height="52" fill="#4c9a4a"/></g>',
 mount(app,{steps,save,done,saved}){
 const S=[
  {n:['Toza','suv'],p:7,c:'#d3ecf5'},{n:['Limon','sharbati'],p:2,c:'#f4e895'},{n:['Ammiak','eritmasi'],p:11,c:'#dcebf0'},{n:['Pomidor','sharbati'],p:4,c:'#d9503a'},
@@ -36,10 +36,10 @@ function glass(i,inside=''){
  return `<g transform="translate(${G[i].x} ${G[i].y})">${inside}<path d="M-23 14H23V50Q23 55 18 55H-18Q-23 55 -23 50Z" fill="${s.c}" fill-opacity=".82"/><path d="M-23 14H23" stroke="#fff" stroke-width="1.5" opacity=".7"/><path d="M-24 0V50Q-24 56 -18 56H18Q24 56 24 50V0" fill="none" stroke="#6f8d96" stroke-width="2"/><path d="M-18 6V46" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`+
  (m!=null?`<rect x="-14" y="24" width="28" height="22" rx="5" fill="${PH[m]}" stroke="#fff" stroke-width="2"/><text y="40" font-size="15" font-weight="900" text-anchor="middle" fill="${ink(m)}">${m}</text>`:'')+'</g>'}
 function scene(now){
- let h='<rect width="400" height="340" fill="#e6eef0"/>';
- for(let y=20;y<284;y+=40)h+=`<path d="M0 ${y}H400" stroke="#d6e2e5"/>`;
- for(let x=20;x<400;x+=40)h+=`<path d="M${x} 0V284" stroke="#d6e2e5"/>`;
- h+='<rect x="4" y="134" width="256" height="7" rx="2" fill="#9b7656"/><rect y="282" width="400" height="58" fill="#75563d"/><rect y="281" width="400" height="4" fill="#9b7656"/>';
+ let h='<rect width="400" height="340" fill="#dff4ff"/>';
+ for(let y=20;y<284;y+=40)h+=`<path d="M0 ${y}H400" stroke="#c4e8fb"/>`;
+ for(let x=20;x<400;x+=40)h+=`<path d="M${x} 0V284" stroke="#c4e8fb"/>`;
+ h+='<rect x="4" y="134" width="256" height="7" rx="2" fill="#e29a55"/><rect y="282" width="400" height="58" fill="#a9622e"/><rect y="281" width="400" height="4" fill="#e29a55"/>';
  S.forEach((s,i)=>{const y=i<4?153:300,f=i<4?'#10262c':'#fff';h+=`<text x="${G[i].x}" y="${y}" font-size="11.5" font-weight="800" text-anchor="middle" fill="${f}">${s.n[0]}<tspan x="${G[i].x}" dy="12.5">${s.n[1]}</tspan></text>`});
  h+='<text x="300" y="300" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff">Distillangan<tspan x="300" dy="12.5">suv</tspan></text><text x="362" y="300" font-size="10.5" font-weight="800" text-anchor="middle" fill="#fff">Indikator<tspan x="362" dy="12.5">qog‘ozi</tspan></text>';
  /* pH metr */

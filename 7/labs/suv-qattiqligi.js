@@ -1,6 +1,6 @@
 /* 1.3-mavzu. Suvning qattiqligini sovun eritmasi bilan aniqlash */
 LAB({id:'suv-qattiqligi',bob:1,mavzu:'1.3',title:'Suvning qattiqligi',text:'Sovun eritmasi bilan to‘rt xil suvni taqqoslang: qaysi biri eng qattiq?',
- icon:'<path d="M0 118h300v32H0z" fill="#75563d"/><g fill="#f7fcfd" stroke="#6f8d96" stroke-width="3"><path d="M52 22v78a15 15 0 0 0 30 0V22zM107 22v78a15 15 0 0 0 30 0V22zM162 22v78a15 15 0 0 0 30 0V22zM217 22v78a15 15 0 0 0 30 0V22z"/></g><path d="M54 66h26v34a13 13 0 0 1-26 0z" fill="#9fd6ea"/><path d="M109 66h26v34a13 13 0 0 1-26 0z" fill="#b9e1ef"/><path d="M164 66h26v34a13 13 0 0 1-26 0z" fill="#cfe0b4"/><path d="M219 66h26v34a13 13 0 0 1-26 0z" fill="#b7dcee"/><g fill="#fff" stroke="#a9c4cc" stroke-width="1.5"><circle cx="61" cy="60" r="6"/><circle cx="72" cy="58" r="7"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="57" r="7"/><circle cx="172" cy="58" r="7"/><circle cx="183" cy="61" r="5"/><circle cx="226" cy="58" r="7"/><circle cx="237" cy="60" r="6"/></g><rect x="38" y="36" width="224" height="9" rx="4" fill="#8fa1a7"/>',
+ icon:'<path d="M0 118h300v32H0z" fill="#a9622e"/><g fill="#f7fcfd" stroke="#6f8d96" stroke-width="3"><path d="M52 22v78a15 15 0 0 0 30 0V22zM107 22v78a15 15 0 0 0 30 0V22zM162 22v78a15 15 0 0 0 30 0V22zM217 22v78a15 15 0 0 0 30 0V22z"/></g><path d="M54 66h26v34a13 13 0 0 1-26 0z" fill="#9fd6ea"/><path d="M109 66h26v34a13 13 0 0 1-26 0z" fill="#b9e1ef"/><path d="M164 66h26v34a13 13 0 0 1-26 0z" fill="#cfe0b4"/><path d="M219 66h26v34a13 13 0 0 1-26 0z" fill="#b7dcee"/><g fill="#fff" stroke="#a9c4cc" stroke-width="1.5"><circle cx="61" cy="60" r="6"/><circle cx="72" cy="58" r="7"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="57" r="7"/><circle cx="172" cy="58" r="7"/><circle cx="183" cy="61" r="5"/><circle cx="226" cy="58" r="7"/><circle cx="237" cy="60" r="6"/></g><rect x="38" y="36" width="224" height="9" rx="4" fill="#8fa1a7"/>',
 mount(app,{steps,save,done,saved}){
 const S=[
  {n:'Distillangan suv',s:'Distillangan',k:3,c:'#d4f0fb'},
@@ -62,7 +62,7 @@ function bottleLocal(i){
  <path d="M-5 12Q-17 16 -17 26V58a2 2 0 0 0 2 2H15a2 2 0 0 0 2-2V26Q17 16 5 12Z" fill="rgba(240,250,252,.6)" stroke="#7d959c" stroke-width="1.8"/>
  <path d="M-15.5 30H15.5V57H-15.5Z" fill="${s.c}"/>
  <rect x="-12" y="34" width="24" height="16" rx="2" fill="#fff" stroke="#7d959c" stroke-width=".8"/>
- <text x="0" y="46" font-size="12" font-weight="900" text-anchor="middle" fill="#0b5563">${i+1}</text>`;
+ <text x="0" y="46" font-size="12" font-weight="900" text-anchor="middle" fill="#1169cc">${i+1}</text>`;
 }
 function dropperLocal(n,sq){
  return `<ellipse cx="0" cy="-54" rx="${(7*(2-sq)).toFixed(1)}" ry="${(9*sq).toFixed(1)}" fill="#ff5a3c"/>
@@ -87,8 +87,8 @@ function magnifier(){
  const v=st.cyl.ml, s=st.cyl.s; if(v<.02&&pouring<0)return '';
  const X=388,Y=8,W=84,H=94,cy=Y+56,ppm=36;
  let h=`<defs><clipPath id="mg"><rect x="${X}" y="${Y+14}" width="${W}" height="${H-14}" rx="8"/></clipPath></defs>
- <rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="#0b5563" stroke-width="2"/>
- <text x="${X+W/2}" y="${Y+11}" font-size="8" text-anchor="middle" fill="#0b5563" font-weight="900">SILINDR SHKALASI</text><g clip-path="url(#mg)">`;
+ <rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="#1169cc" stroke-width="2"/>
+ <text x="${X+W/2}" y="${Y+11}" font-size="8" text-anchor="middle" fill="#1169cc" font-weight="900">SILINDR SHKALASI</text><g clip-path="url(#mg)">`;
  if(v>.02)h+=`<path d="M${X+22} ${cy-5}Q${X+43} ${cy+1} ${X+64} ${cy-5}V${Y+H}H${X+22}Z" fill="${S[s<0?0:s].c}"/><path d="M${X+22} ${cy-5}Q${X+43} ${cy+1} ${X+64} ${cy-5}" stroke="#5d97aa" fill="none" stroke-width="1.2"/>`;
  for(let t=Math.floor((v-1.3)*10);t<=Math.ceil((v+1.3)*10);t++){if(t<0||t>100)continue;const y=cy-(t/10-v)*ppm,L=t%10===0?20:t%5===0?13:7;
   h+=`<path d="M${X+22} ${y.toFixed(1)}h${L}" stroke="#33505a" stroke-width="${t%10===0?1.6:1}"/>`;
@@ -101,12 +101,12 @@ function magnifier(){
 /* ---------- sahna ---------- */
 function scene(now){
  const T=st.tubes;
- let h=`<rect width="480" height="300" fill="#e4edf0"/>`;
- for(let y=0;y<262;y+=30)h+=`<path d="M0 ${y}H480" stroke="#d4e0e4"/>`;
- for(let x=0;x<480;x+=40)h+=`<path d="M${x} 0V262" stroke="#d4e0e4"/>`;
- h+=`<rect x="8" y="96" width="196" height="6" rx="2" fill="#9b7656"/>`;
+ let h=`<rect width="480" height="300" fill="#dff4ff"/>`;
+ for(let y=0;y<262;y+=30)h+=`<path d="M0 ${y}H480" stroke="#c4e8fb"/>`;
+ for(let x=0;x<480;x+=40)h+=`<path d="M${x} 0V262" stroke="#c4e8fb"/>`;
+ h+=`<rect x="8" y="96" width="196" height="6" rx="2" fill="#e29a55"/>`;
  S.forEach((s,i)=>h+=`<text x="${HOME.b[i].x}" y="114" font-size="7.5" text-anchor="middle" fill="#33505a" font-weight="800">${s.s}</text>`);
- h+=`<rect y="262" width="480" height="38" fill="#7a5a40"/><rect y="260" width="480" height="4" fill="#9b7656"/>`;
+ h+=`<rect y="262" width="480" height="38" fill="#a9622e"/><rect y="260" width="480" height="4" fill="#e29a55"/>`;
  h+=waste()+soapBottle();
  /* shtativ */
  h+=`<rect x="208" y="140" width="4" height="122" fill="#5f7076"/><rect x="380" y="140" width="4" height="122" fill="#5f7076"/><rect x="204" y="254" width="184" height="8" rx="2" fill="#6f8389"/>`;
@@ -117,7 +117,7 @@ function scene(now){
   const rp=anim&&anim.type==='drop'&&anim.i===i&&anim.hit?Math.min(1,(now-anim.hitT)/450):null;
   h+=`<g transform="translate(${tx} ${ty}) rotate(${ang.toFixed(1)} 0 32)">${tubeLocal(t,rp)}</g>`});
  h+=`<rect x="204" y="146" width="184" height="9" rx="3" fill="#8fa1a7"/>`;
- T.forEach((t,i)=>{h+=`<circle cx="${TX[i]}" cy="150.5" r="6.5" fill="#fff"/><text x="${TX[i]}" y="154" font-size="9.5" text-anchor="middle" font-weight="900" fill="#0b5563">${i+1}</text>`;
+ T.forEach((t,i)=>{h+=`<circle cx="${TX[i]}" cy="150.5" r="6.5" fill="#fff"/><text x="${TX[i]}" y="154" font-size="9.5" text-anchor="middle" font-weight="900" fill="#1169cc">${i+1}</text>`;
   if(t.s>=0){h+=`<text x="${TX[i]}" y="277" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="800">${t.s+1}-suv</text><text x="${TX[i]}" y="291" font-size="10" text-anchor="middle" fill="${t.stable?'#9ff0c8':'#ffe6b0'}" font-weight="900">${t.stable?'✓':''}${t.drops}</text>`}});
  /* silindr */
  if(anim&&(anim.type==='pourCyl'||anim.type==='emptyCyl')){
@@ -306,7 +306,7 @@ const ICON={
  silindr:'<path d="M18 6h20v52H18z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="57" width="32" height="5" rx="2" fill="currentColor"/><path d="M19 30h18v27H19z" fill="#9fd6ea"/><path d="M18 18h6M18 26h8M18 34h6M18 42h8" stroke="currentColor" stroke-width="2"/>',
  tomizgich:'<ellipse cx="28" cy="12" rx="8" ry="9" fill="#ff5a3c"/><path d="M24 20h8v28l-4 10-4-10z" fill="none" stroke="currentColor" stroke-width="3"/>',
  sovun:'<path d="M14 20h28v38a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#f3e7c8" stroke="#a08b5a" stroke-width="2.5"/><rect x="22" y="8" width="12" height="12" fill="#e4d6ad" stroke="#a08b5a" stroke-width="2.5"/>',
- suv:'<path d="M24 4h8v8q12 4 12 14v32H12V26q0-10 12-14z" fill="#d4f0fb" stroke="currentColor" stroke-width="2.5"/><text x="28" y="44" font-size="14" text-anchor="middle" font-weight="900" fill="#0b5563">1–4</text>',
+ suv:'<path d="M24 4h8v8q12 4 12 14v32H12V26q0-10 12-14z" fill="#d4f0fb" stroke="currentColor" stroke-width="2.5"/><text x="28" y="44" font-size="14" text-anchor="middle" font-weight="900" fill="#1169cc">1–4</text>',
  chiqindi:'<path d="M8 12h40l-3 46H11z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 40h36l-1.5 18h-33z" fill="#c9d6c4"/>'
 };
 const EQ=[['probirka','Probirka — 4 ta','Suv namunalarini solish va chayqatish uchun.'],['shtativ','Shtativ','Probirkalarni tik ushlab turish uchun.'],['silindr','O‘lchov silindri','Suv hajmini (5 ml) o‘lchash uchun.'],['tomizgich','Tomizg‘ich','Sovun eritmasini tomchilab qo‘shish uchun.'],['sovun','Sovun eritmasi','To‘yingan sovun eritmasi — suv qattiqligini aniqlaydi.'],['suv','Suv namunalari','Distillangan, vodoprovod, quduq va yomg‘ir suvi.'],['chiqindi','Chiqindi idishi','Xato o‘lchangan suvni to‘kish uchun.']];
@@ -335,7 +335,7 @@ const V=[
  <p class="big">${S[hard.k].n} eng qattiq — ${hard.d} tomchi. ${soft?`${S[soft.k].n} eng yumshoq tabiiy suv — ${soft.d} tomchi.`:''}</p>
  <div class="res"><div>
   <svg viewBox="0 0 240 190" role="img" aria-label="To‘rt probirkaning yakuniy holati">
-   <rect width="240" height="190" fill="#e4edf0" rx="10"/>
+   <rect width="240" height="190" fill="#dff4ff" rx="10"/>
    ${R.map((r,i)=>staticTube(r.t,36+i*56)).join('')}
    ${R.map((r,i)=>`<text x="${36+i*56}" y="168" font-size="8" text-anchor="middle" font-weight="900" fill="#10262c">${S[r.k].s}</text><text x="${36+i*56}" y="181" font-size="8.5" text-anchor="middle" font-weight="800" fill="#55707a">${r.d} tomchi</text>`).join('')}
   </svg>

@@ -4,14 +4,14 @@ const G={
  S:'#6f8d96',
  t:(x,y,s,z=11,f='#10262c',a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${f}">${s}</text>`,
  lab:(x,a,b='')=>G.t(x,b?315:320,a,11,'#fff')+(b?G.t(x,328,b,11,'#fff'):''),
- room(){let h='<rect width="400" height="340" fill="#e6eef0"/><path d="';for(let i=20;i<400;i+=40)h+=`M${i} 0V300`+(i<300?`M0 ${i}H400`:'');return h+'" stroke="#d6e2e5"/><rect y="299" width="400" height="41" fill="#75563d"/><rect y="298" width="400" height="4" fill="#9b7656"/>'},
- shelf:(x,w,y=112)=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="2" fill="#9b7656"/>`,
+ room(){let h='<rect width="400" height="340" fill="#dff4ff"/><path d="';for(let i=20;i<400;i+=40)h+=`M${i} 0V300`+(i<300?`M0 ${i}H400`:'');return h+'" stroke="#c4e8fb"/><rect y="299" width="400" height="41" fill="#a9622e"/><rect y="298" width="400" height="4" fill="#e29a55"/>'},
+ shelf:(x,w,y=112)=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="2" fill="#e29a55"/>`,
  beaker(x,b,w,h,l=0,c='#cfe9f2',ins=''){const r=w/2;return `<g transform="translate(${x} ${b})">${ins}${l>0?`<path d="M${-r+1} ${-h*l}H${r-1}V-6Q${r-1} 0 ${r-7} 0H${7-r}Q${1-r} 0 ${1-r} -6Z" fill="${c}" fill-opacity=".78"/><path d="M${-r+1} ${-h*l}H${r-1}" stroke="#fff" stroke-width="1.5" opacity=".7"/>`:''}<path d="M${-r} ${-h}V-6Q${-r} 0 ${6-r} 0H${r-6}Q${r} 0 ${r} -6V${-h}" fill="none" stroke="${G.S}" stroke-width="2"/><path d="M${8-r} ${-h+8}V-12" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>`},
  tube(x,b,h,l=0,c='#cfe9f2',ins='',w=24){const r=w/2;return `<g transform="translate(${x} ${b})">${l>0?`<path d="M${1-r} ${-h*l}H${r-1}V${-r}A${r-1} ${r-1} 0 0 1 ${1-r} ${-r}Z" fill="${c}" fill-opacity=".85"/>`:''}${ins}<path d="M${-r} ${-h}V${-r}A${r} ${r} 0 0 0 ${r} ${-r}V${-h}" fill="none" stroke="${G.S}" stroke-width="2"/><path d="M${-r-3} ${-h}H${r+3}" stroke="${G.S}" stroke-width="3" stroke-linecap="round"/><path d="M${5-r} ${8-h}V${-r-4}" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>`},
  flask(x,b,l=0,c='#cfe9f2',k=1,ins=''){const id='fl'+Math.round(x)+'_'+Math.round(b);return `<g transform="translate(${x} ${b}) scale(${k})"><clipPath id="${id}"><path d="M-10 -81V-57L-34 -7Q-37 0 -29 0H29Q37 0 34 -7L10 -57V-81Z"/></clipPath><g clip-path="url(#${id})">${l>0?`<rect x="-40" y="${-60*l}" width="80" height="62" fill="${c}" fill-opacity=".85"/>`:''}${ins}</g><path d="M-10 -81V-57L-34 -7Q-37 0 -29 0H29Q37 0 34 -7L10 -57V-81" fill="none" stroke="${G.S}" stroke-width="2" stroke-linejoin="round"/><path d="M-13 -81H13" stroke="${G.S}" stroke-width="3" stroke-linecap="round"/></g>`},
  bottle:(x,b,a,d='',c='#dcedf3')=>`<g transform="translate(${x} ${b})"><path d="M-8 -52H8V-43Q22 -39 22 -28V0H-22V-28Q-22 -39 -8 -43Z" fill="${c}" stroke="${G.S}" stroke-width="2"/><rect x="-21" y="-27" width="42" height="21" fill="#fff"/>${G.t(0,d?-18:-13,a,8.5)}${d?G.t(0,-9,d,8,'#48636c'):''}</g>`,
  flame(x,y,s,t,yellow=0){if(!s)return'';const h=(20+s*14)*(1+.06*Math.sin(t*17)),w=6+s*2,a=yellow?'#f5b32c':'#3f8fe0',b=yellow?'#fff0a8':'#bfe4ff';return `<path d="M${x-w} ${y}Q${x-w-3} ${y-h*.5} ${x+Math.sin(t*9)*1.5} ${y-h}Q${x+w+3} ${y-h*.5} ${x+w} ${y}Z" fill="${a}" opacity=".85"/><path d="M${x-w*.45} ${y}Q${x-w*.5} ${y-h*.3} ${x} ${y-h*.55}Q${x+w*.5} ${y-h*.3} ${x+w*.45} ${y}Z" fill="${b}"/>`},
- burner:(x,b,s=0,t=0,y=0)=>G.flame(x,b-46,s,t,y)+`<path d="M${x-22} ${b}Q${x-18} ${b-9} ${x-6} ${b-9}V${b-46}H${x+6}V${b-9}Q${x+18} ${b-9} ${x+22} ${b}Z" fill="#5f7076" stroke="#48585e"/><rect x="${x-8}" y="${b-20}" width="16" height="8" rx="2" fill="#9b7656"/><path d="M${x+16} ${b-4}H${x+30}" stroke="#c93a1e" stroke-width="5" stroke-linecap="round"/>`,
+ burner:(x,b,s=0,t=0,y=0)=>G.flame(x,b-46,s,t,y)+`<path d="M${x-22} ${b}Q${x-18} ${b-9} ${x-6} ${b-9}V${b-46}H${x+6}V${b-9}Q${x+18} ${b-9} ${x+22} ${b}Z" fill="#5f7076" stroke="#48585e"/><rect x="${x-8}" y="${b-20}" width="16" height="8" rx="2" fill="#e29a55"/><path d="M${x+16} ${b-4}H${x+30}" stroke="#c93a1e" stroke-width="5" stroke-linecap="round"/>`,
  tripod:(x,b,w,h)=>`<path d="M${x-w/2} ${b-h}H${x+w/2}M${x-w/2+6} ${b-h}L${x-w/2-4} ${b}M${x+w/2-6} ${b-h}L${x+w/2+4} ${b}" stroke="#48585e" stroke-width="4" fill="none" stroke-linecap="round"/>`,
  stand:(x,b,h)=>`<rect x="${x-3}" y="${b-h}" width="6" height="${h}" fill="#7d9097"/><rect x="${x-34}" y="${b-6}" width="68" height="7" rx="2" fill="#5f7076"/>`,
  steam(x,y,n,t,c='#fff',w=14,h=60){let r='';for(let i=0;i<n;i++){const p=(t*.45+i/n)%1;r+=`<circle cx="${(x+Math.sin(i*2.4+t+p*3)*w*(.4+p)).toFixed(1)}" cy="${(y-p*h).toFixed(1)}" r="${(3+p*8).toFixed(1)}" fill="${c}" opacity="${((1-p)*.6).toFixed(2)}"/>`}return r},
@@ -22,7 +22,7 @@ const G={
  thermo(x,y,h,v,a,b){const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-4}" y="${y}" width="8" height="${h}" rx="4" fill="#fff" stroke="${G.S}" stroke-width="1.5"/><rect x="${x-1.5}" y="${y+4+(h-10)*(1-k)}" width="3" height="${(h-10)*k+4}" fill="#c93a1e"/><circle cx="${x}" cy="${y+h}" r="6" fill="#c93a1e"/>`},
  screen:(x,y,w,a,v)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="8" fill="#33434a"/>${G.t(x+w/2,y+13,a,10,'#fff')}<rect x="${x+6}" y="${y+17}" width="${w-12}" height="24" rx="4" fill="#d5e3cf"/>${G.t(x+w/2,y+36,v,18)}`,
  /* zarralar modeli: k = 0 qattiq, 1 suyuq, 2 gaz */
- parts(cx,cy,r,k,t,c='#2f86b8'){let h=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#0b5563" stroke-width="3"/>`,q=r/5.2;
+ parts(cx,cy,r,k,t,c='#2f86b8'){let h=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#1169cc" stroke-width="3"/>`,q=r/5.2;
   if(k==0)for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){if(i*i+j*j<7)h+=`<circle cx="${(cx+i*q*1.75+Math.sin(t*22+i*3+j)*.9).toFixed(1)}" cy="${(cy+j*q*1.75+Math.cos(t*20+j*5)*.9).toFixed(1)}" r="${q*.84}" fill="${c}"/>`}
   else if(k==1)for(let i=0;i<17;i++){const a=i*2.4+t*.35*(i%2?1:-1),d=r*.8*Math.sqrt((i+.5)/17);h+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.75+r*.14).toFixed(1)}" r="${q*.95}" fill="${c}"/>`}
   else for(let i=0;i<6;i++){const a=t*(1.3+i*.21)+i*2,e=t*(1.7-i*.13)+i;h+=`<circle cx="${(cx+Math.sin(a)*r*.62).toFixed(1)}" cy="${(cy+Math.cos(e)*r*.62).toFixed(1)}" r="${q*.95}" fill="${c}"/>`}
@@ -36,7 +36,7 @@ const G={
   for(const d of dots)h+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="6" fill="${d[2]}" stroke="var(--ink)" stroke-width="2"/>`;
   return h+'</svg>'},
  svg:(v,b,s='')=>`<svg viewBox="${v}" ${s}>${b}</svg>`,
- icon:b=>`<path d="M0 126h300v24H0z" fill="#75563d"/>`+b,
+ icon:b=>`<path d="M0 126h300v24H0z" fill="#a9622e"/>`+b,
  rx:(l,r)=>{const f=a=>a.map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join('+');return `<div class="rx">${f(l)}→${f(r)}</div>`}
 };
 /* tayyor jihoz rasmlari (Jihozlar sahifasi uchun) */
