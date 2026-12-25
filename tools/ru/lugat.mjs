@@ -28,7 +28,7 @@ export default {
 "Namuna":"Образец",
 "${nm(s,i)}: ${r.a}${r.b?' '+r.b:''} qo‘shilmoqda…":"${nm(s,i)}: добавляем ${r.a}${r.b?' '+r.b:''}…",
 "${nm(s,s.sel)} tanlandi. Reaktiv shishasini bosing yoki probirkaga olib boring.":"${nm(s,s.sel)}: пробирка выбрана. Нажмите на склянку с реактивом или поднесите её к пробирке.",
-"${nm(s,i)} probirkada nima bor?":"${s.id[i]?'Определено':'Что в пробирке'} ${nm(s,i)}${s.id[i]?'':'?'}",
+"${nm(s,i)} probirkada nima bor?":"${s.id[i]?'Определено:':'Что в пробирке'} ${nm(s,i)}${s.id[i]?'':'?'}",
 "Avval bu namunani reaktivlar bilan tekshiring.":"Сначала проверьте этот образец реактивами.",
 "To‘g‘ri! Bu — ${sm(s,i).n}.":"Верно! Ответ: ${sm(s,i).n}.",
 "Mos emas. Jadvaldagi natijalarga yana qarang yoki boshqa reaktivni sinang.":"Не подходит. Ещё раз посмотрите на результаты в таблице или попробуйте другой реактив.",
@@ -1300,5 +1300,6 @@ export default {
 "fosfor":"фосфор",
 "vaqt":"время",
 "Vaqt, s":"Время, с",
-"Amal":"Действие"
+"Amal":"Действие",
+"ml":"мл"
 };

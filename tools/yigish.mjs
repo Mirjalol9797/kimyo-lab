@@ -2,7 +2,7 @@
    Читает опыты из 7/labs … 11/labs и пишет готовый HTML: главную, страницы классов, страницу каждого опыта, sitemap.xml и 404.html.
    Русская версия (папка ru) собирается из тех же опытов по словарю tools/ru/lugat.mjs. */
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import {fileURLToPath} from 'node:url';
-import RO from './tajribalar.mjs';import LUG from './ru/lugat.mjs';import KOD,{TEMA} from './ru/kod.mjs';import {tarjima} from './tarjima.mjs';
+import RO from './tajribalar.mjs';import LUG0 from './ru/lugat.mjs';import L9 from './ru/9.mjs';import L10 from './ru/10.mjs';import L11 from './ru/11.mjs';import KOD,{TEMA} from './ru/kod.mjs';import {tarjima} from './tarjima.mjs';
 
 /* ===== НАСТРОЙКИ ===== */
 const SAYT='https://mirjalol9797.github.io/kimyo-lab/'; // адрес сайта, со слешем в конце. Поменяли домен — поменяйте здесь и запустите сборку
@@ -64,7 +64,8 @@ ${o.ld.map(ld).join('\n')}
 const non=(...a)=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:a.map(([name,u],i)=>({'@type':'ListItem',position:i+1,name,item:SAYT+u}))});
 
 /* --- Русские исходники опытов --- */
-{const yoq=[],tj=(f)=>{const q=[];const x=tarjima(rd(f),LUG,KOD[f],q);q.forEach(t=>yoq.push(f+': '+t));wr('ru/'+f,x)};
+const LUG={0:LUG0,8:LUG0,9:{...LUG0,...L9},10:{...LUG0,...L10},11:{...LUG0,...L11}};
+{const yoq=[],tj=(f)=>{const q=[];const x=tarjima(rd(f),LUG[parseInt(f)||0],KOD[f],q);q.forEach(t=>yoq.push(f+': '+t));wr('ru/'+f,x)};
  ['assets/core.js','assets/sim.js',...RUS.flatMap(n=>[n+'/sinf.js',...RO[n].map(q=>`${n}/labs/${q[0]}.js`)])].forEach(tj);
  if(yoq.length)console.log(`Нет перевода (${yoq.length}), добавьте в tools/ru/lugat.mjs:\n`+[...new Set(yoq)].join('\n'))}
 
