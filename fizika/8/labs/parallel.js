@@ -1,0 +1,17 @@
+/* 22- va 24-§. Iste’molchilarni parallel ulash */
+{const U=12,R=6,X=[136,226,316];
+SIM({id:'parallel',bob:2,mavzu:'22',title:'Lampochkalar parallel',text:'Uyimizdagi kabi parallel ulang: bittasini o‘chirsangiz, qolganlari yonaveradimi? Manbadagi tok-chi?',
+icon:G.icon('<path d="M20 60V12H270V112H20V84" fill="none" stroke="#c8281a" stroke-width="5"/><path d="M110 12V112M190 12V112" stroke="#c8281a" stroke-width="5"/>'+[110,190,270].map((x,i)=>`<circle cx="${x}" cy="62" r="25" fill="#ffd23c" opacity="${i==1?0:.4}"/><circle cx="${x}" cy="62" r="17" fill="${i==1?'#f2f7f9':'#ffe680'}" stroke="#48585e" stroke-width="4"/>`).join('')+'<rect x="4" y="58" width="32" height="28" rx="4" fill="#33434a"/>'),
+goal:'Har bir lampochka o‘z yo‘li (tarmog‘i) bilan manbaga ulanadi. Umumiy tok tarmoqlardagi toklar yig‘indisiga teng.',
+eq:[EQ1.man,['3 ta bir xil lampochka','Har biri 6 Ω, o‘z kaliti bor.',FQ.lampa],EQ1.amp,EQ1.kal],
+init:()=>({k:[1,0,0],L:{}}),start:'Hozir bitta lampochka yoniq. Qolganlarini ham yoqing.',
+zones:()=>Object.fromEntries(X.map((x,i)=>['l'+i,[x-26,60,x+26,214]])),things:()=>[],drop(){},tap(k,s,a){this.act('k'+k[1],s,a)},
+bg(s,t){const n=s.k.reduce((a,b)=>a+b,0),I=U/R;let h=E.sim('M44 250V52H316M44 250H316')+X.map(x=>E.sim(`M${x} 52V250`)).join('');s.k.forEach((k,i)=>{if(k)h+=E.oqim([[44,250],[44,52],[X[i],52],[X[i],250],[44,250]],2,t+i*.4,14+i*2)});h+=`<g transform="translate(44 212)">${E.blok(0,0,U+' V',1,72)}</g>`+E.asbob(44,122,I*n,6.5,'A',25,1);
+ X.forEach((x,i)=>{h+=F.lampa(x,96,s.k[i],19)+`<rect x="${x-4}" y="140" width="8" height="38" fill="#dff4ff"/><g transform="translate(${x} 160) rotate(90)">${E.kalit(0,0,s.k[i])}</g>`+G.t(x+30,100,'6 Ω',11)+E.asbob(x,216,s.k[i]?I:0,6.5,'A',17,null)+G.t(x+34,222,s.k[i]?F.r(I)+' A':'0 A',12)});
+ return h+G.screen(120,6,90,'umumiy R',n?F.r(R/n,1)+' Ω':'∞')+G.screen(220,6,90,'kuchlanish',U+' V')+G.lab(44,'Umumiy tok')+G.lab(226,'Tarmoqlar')},
+ctl:s=>[{t:'Kalitlar',b:X.map((x,i)=>['k'+i,`L${'₁₂₃'[i]}`,s.k[i]])}],
+act(k,s,a){const i=+k[1];s.k[i]^=1;a.snd('click');const n=s.k.reduce((a,b)=>a+b,0);if(!s.k[i]&&n){s.L.o=1;return a.say('Bittasi o‘chdi, qolganlari xuddi avvalgidek yonyapti!','ok')}s.L[n]=1;if(!n)return a.say('Hamma kalitlar ochiq.');a.say(`${n} ta lampochka: umumiy tok ${2*n} A, umumiy qarshilik ${F.r(R/n)} Ω. Yorug‘lik kamaymadi.`,'ok')},
+tasks:s=>[[s.L[2]||s.L[3],'Ikkinchi lampochkani ham yoqing'],[s.L[3],'Uchalasini yoqing','umumiy tokka qarang'],[s.L.o,'Bittasini o‘chirib, qolganlarini kuzating']],hint:'Lampochkani yoki kalitni bosing.',
+side:()=>'',
+result:()=>`<p class="big">Parallel ulashda kuchlanish bir xil, toklar esa qo‘shiladi</p>${F.jad(['Yoniq lampochkalar','Umumiy tok','Umumiy R'],[1,2,3].map(n=>[n,2*n+' A',F.r(R/n)+' Ω']))}<div class="note">1/R = 1/R₁ + 1/R₂ + 1/R₃. Lampochka qo‘shilsa, tok uchun yangi yo‘l ochiladi va umumiy qarshilik kamayadi. Uydagi hamma asboblar parallel ulangan: har biriga to‘liq 220 V tegadi.</div>`,
+qs:[['Parallel ulashda hamma tarmoqda nima bir xil?',['Tok','Kuchlanish','Quvvat'],1,'Har bir tarmoq manbaga to‘g‘ridan to‘g‘ri ulangan.'],['3 Ω va 6 Ω parallel ulandi. Umumiy qarshilik?',['9 Ω','4,5 Ω','2 Ω'],2,'3 · 6 : (3 + 6) = 2 Ω.'],['Yana bitta asbob ulansa, uydagi umumiy tok…',['oshadi','kamayadi','o‘zgarmaydi'],0,'Yangi tarmoqdagi tok qo‘shiladi.'],['Uydagi asboblar nega parallel ulanadi?',['Sim kam ketadi','Har biri alohida yoqiladi va 220 V oladi','Tok kam sarflanadi'],1,'Birini o‘chirsak, boshqalari ishlayveradi.']]})}

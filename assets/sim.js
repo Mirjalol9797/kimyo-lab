@@ -86,7 +86,7 @@ const SIM=L=>LAB({...L,mount(app,{steps,save,done,saved}){
   e.preventDefault();drag={k,o,x:o?o.x:0,y:o?o.y:0,dx:o?o.x-q.x:0,dy:o?o.y-q.y:0,sx:q.x,sy:q.y,m:0};sv.setPointerCapture(e.pointerId)});
  app.addEventListener('pointermove',e=>{if(!drag||!drag.o||!drag.o.to)return;const q=pt(e);if(!drag.m&&Math.hypot(q.x-drag.sx,q.y-drag.sy)<6)return;drag.m=1;drag.x=Math.max(8,Math.min(392,q.x+drag.dx));drag.y=Math.max(10,Math.min(330,q.y+drag.dy));drag.q=q});
  const up=e=>{if(!drag||drag=='range')return;const d=drag;drag=null;if(e.type=='pointercancel')return;const s=st.s;
-  if(d.m){const z=zone(d,d.o.to)||zone(d.q,d.o.to);if(z)L.drop(d.k,z,s,api);else api.say(d.o.miss||'Uni kerakli joyga yaqinroq olib boring.')}
+  if(d.m){const z=zone(d,d.o.to)||zone(d.q,d.o.to);if(z)L.drop(d.k,z,s,api,d);else api.say(d.o.miss||'Uni kerakli joyga yaqinroq olib boring.')}
   else if(d.o&&d.o.auto)L.drop(d.k,d.o.auto,s,api);else L.tap?.(d.k,s,api);ui()};
  app.addEventListener('pointerup',up);app.addEventListener('pointercancel',up);
  app.addEventListener('input',e=>{if(e.target.type=='range'){drag='range';L.act(e.target.dataset.a,st.s,api,+e.target.value)}});
