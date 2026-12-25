@@ -1,8 +1,8 @@
 /* Сборка страниц: node tools/yigish.mjs
-   Читает опыты из 7/labs … 11/labs и пишет готовый HTML: главную, страницы классов, страницу каждого опыта, sitemap.xml и 404.html.
+   Читает опыты (химия: 7/labs … 11/labs, физика: fizika/6/labs …) и пишет готовый HTML: главную, страницы предметов и классов, страницу каждого опыта, sitemap.xml и 404.html.
    Русская версия (папка ru) собирается из тех же опытов по словарю tools/ru/lugat.mjs. */
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import {fileURLToPath} from 'node:url';
-import RO from './tajribalar.mjs';import LUG0 from './ru/lugat.mjs';import L9 from './ru/9.mjs';import L10 from './ru/10.mjs';import L11 from './ru/11.mjs';import KOD,{TEMA} from './ru/kod.mjs';import {tarjima} from './tarjima.mjs';
+import RO from './tajribalar.mjs';import LUG0 from './ru/lugat.mjs';import L7 from './ru/7.mjs';import L9 from './ru/9.mjs';import L10 from './ru/10.mjs';import L11 from './ru/11.mjs';import KOD,{TEMA} from './ru/kod.mjs';import {tarjima} from './tarjima.mjs';
 
 /* ===== НАСТРОЙКИ ===== */
 const SAYT='https://mirjalol9797.github.io/kimyo-lab/'; // адрес сайта, со слешем в конце. Поменяли домен — поменяйте здесь и запустите сборку
@@ -28,8 +28,15 @@ ru:{p:'ru/',og:'ru_RU',nom:'Лаборатория химии',sinf:n=>`${n}\u00
  tur:'Виртуальная лаборатория',orqa:n=>`Опыты, ${n} класс`,tag:(l,n)=>`${l.tema}. Химия, ${n}\u00a0класс, ${l.mv}`,qadam:['Приборы','Опыт','Результат','Вывод'],jih:'Что понадобится для опыта',ehtiyot:'Осторожно!',bosh:'Начать опыт →',natija:'Результат и объяснение',savol:'Вопросы и ответы',keyin:'Следующие опыты',
  stitle:n=>`Опыты по химии, ${n} класс: виртуальная лаборатория`,sdesc:(n,k)=>`${T.ru.soni(k)} по школьному учебнику химии, ${n} класс. Бесплатно, на телефоне или компьютере, без регистрации.`,sh1:n=>`Опыты по химии, ${n} класс`,sp:k=>`${T.ru.soni(k)} по школьному учебнику. Выполняйте на телефоне или компьютере.`,barcha:'Все классы',boshqa:'Другие классы',bob:(b,t)=>`Глава ${b}. ${t}`,
  mv:(m,par)=>par?'§\u00a0'+m:'тема\u00a0'+m,htitle:'Виртуальная лаборатория химии: опыты для школьников',hdesc:k=>`Виртуальные опыты по химии по школьным учебникам Узбекистана, на русском языке. Бесплатно, на телефоне или компьютере, без регистрации.`}};
+/* --- Предметы. Ключ класса: химия '7', физика 'fizika/6'. Адреса химии остались без папки предмета, чтобы не ломать старые ссылки --- */
+const FAN={kimyo:{pap:'kimyo/',sinf:[7,8,9,10,11]},fizika:{pap:'fizika/',sinf:[6,7,8,9,10,11]}};
+const fan=n=>String(n).includes('/')?String(n).split('/')[0]:'kimyo',son=n=>+String(n).split('/').pop(),yuq=n=>'../'.repeat(String(n).split('/').length);
+const FT={uz:{nom:'Fizika laboratoriyasi',title:(l,n)=>`${l.tema} — ${n}-sinf fizika tajribasi`,ogt:(l,n)=>`${l.title} — ${n}-sinf fizika tajribasi`,desc:(l,n)=>`${l.tema}. ${l.text} ${n}-sinf fizika, bepul virtual laboratoriya.`,tag:(l,n)=>`${l.tema}. Fizika, ${n}-sinf, ${l.mv}`,
+ stitle:n=>`${n}-sinf fizika tajribalari: virtual laboratoriya`,sdesc:(n,k)=>`${n}-sinf fizika darsligi bo‘yicha ${k} ta bepul virtual tajriba. Telefon yoki kompyuterda, ro‘yxatdan o‘tmasdan bajaring.`,sh1:n=>`${n}-sinf fizika tajribalari`,barcha:'Fizika, barcha sinflar'}};
+for(const t in FT)FT[t]={...T[t],...FT[t]};
+const tx=(t,n)=>fan(n)=='fizika'?FT[t]:T[t];
 /* ссылки между языками: u — адрес без языка, k — классы, где есть обе версии */
-const ikki=u=>!u||RUS.includes(u.split('/')[0]);
+const ikki=u=>!u||u=='kimyo/'||RUS.some(n=>u.startsWith(n+'/'));
 const hrefl=u=>ikki(u)?`<link rel="alternate" hreflang="uz" href="${SAYT+u}">\n<link rel="alternate" hreflang="ru" href="${SAYT}ru/${u}">\n<link rel="alternate" hreflang="x-default" href="${SAYT+u}">\n`:'';
 const tilq=(t,up,u)=>ikki(u)?(t=='uz'?`<a class="til" href="${up}ru/${u}" hreflang="ru" lang="ru">Русский</a>`:`<a class="til" href="${up}${u}" hreflang="uz" lang="uz">O‘zbekcha</a>`):'';
 const ust=(a,b)=>b?`<div class="ust">${a}${b}</div>`:a;
@@ -45,7 +52,7 @@ const bosh=(o)=>`<!DOCTYPE html>
 <link rel="canonical" href="${SAYT+T[o.t].p+o.url}">
 ${hrefl(o.url)}${GOOGLE&&!o.url&&o.t=='uz'?`<meta name="google-site-verification" content="${GOOGLE}">\n`:''}${YANDEX&&!o.url&&o.t=='uz'?`<meta name="yandex-verification" content="${YANDEX}">\n`:''}<meta property="og:type" content="website">
 <meta property="og:locale" content="${T[o.t].og}">
-<meta property="og:site_name" content="${T[o.t].nom}">
+<meta property="og:site_name" content="${o.nom||T[o.t].nom}">
 <meta property="og:title" content="${esc(o.og||o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${SAYT+T[o.t].p+o.url}">
@@ -64,18 +71,18 @@ ${o.ld.map(ld).join('\n')}
 const non=(...a)=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:a.map(([name,u],i)=>({'@type':'ListItem',position:i+1,name,item:SAYT+u}))});
 
 /* --- Русские исходники опытов --- */
-const LUG={0:LUG0,8:LUG0,9:{...LUG0,...L9},10:{...LUG0,...L10},11:{...LUG0,...L11}};
+const LUG={0:LUG0,7:{...LUG0,...L7},8:LUG0,9:{...LUG0,...L9},10:{...LUG0,...L10},11:{...LUG0,...L11}};
 {const yoq=[],tj=(f)=>{const q=[];const x=tarjima(rd(f),LUG[parseInt(f)||0],KOD[f],q);q.forEach(t=>yoq.push(f+': '+t));wr('ru/'+f,x)};
  ['assets/core.js','assets/sim.js',...RUS.flatMap(n=>[n+'/sinf.js',...RO[n].map(q=>`${n}/labs/${q[0]}.js`)])].forEach(tj);
  if(yoq.length)console.log(`Нет перевода (${yoq.length}), добавьте в tools/ru/lugat.mjs:\n`+[...new Set(yoq)].join('\n'))}
 
 /* --- Опыты читаются теми же скриптами, что и в браузере --- */
 const oqi=(t,n)=>{const P=T[t].p,x=vm.createContext({console,performance,addEventListener(){},document:{},localStorage:{getItem:()=>null},location:{hash:'',protocol:''}});
- vm.runInContext([rd(P+'assets/core.js'),rd(P+'assets/sim.js'),"let CLS;const SINF=c=>{CLS=c};",rd(P+n+'/sinf.js'),...RO[n].map(q=>rd(`${P+n}/labs/${q[0]}.js`)),'globalThis.O={LABS,CLS}'].join('\n;'),x);
+ vm.runInContext([rd(P+'assets/core.js'),rd(P+'assets/sim.js'),...(fan(n)=='fizika'?[rd(P+'assets/fizika.js')]:[]),"let CLS;const SINF=c=>{CLS=c};",rd(P+n+'/sinf.js'),...RO[n].map(q=>rd(`${P+n}/labs/${q[0]}.js`)),'globalThis.O={LABS,CLS}'].join('\n;'),x);
  const {LABS,CLS}=x.O,fayl=fs.readdirSync(R+n+'/labs').filter(f=>f.endsWith('.js')).map(f=>f.slice(0,-3)),yoq=fayl.filter(f=>!RO[n].some(q=>q[0]==f));
  if(yoq.length)throw Error(`${n}-sinf: tools/tajribalar.mjs da yo‘q: ${yoq}`);
  LABS.forEach(l=>{const q=RO[n].find(q=>q[0]==l.id);if(!q)throw Error(`${n}/${l.id}: id fayl nomiga teng emas`);
-  l.mv=T[t].mv(l.mavzu,CLS.par);l.tema=t=='ru'?TEMA[n][l.id]:q[1];l.url=`${n}/${l.id}/`;l.rasm=P+l.url+'rasm.png';
+  l.mv=tx(t,n).mv(l.mavzu,CLS.par);l.tema=t=='ru'?TEMA[n][l.id]:q[1];l.url=`${n}/${l.id}/`;l.rasm=P+l.url+'rasm.png';
   /* из результата берём только вывод и пояснения: таблицы зависят от хода опыта */
   let r='';try{r=l.result(l.init?.()??{})}catch(e){}
   l.izoh=[...r.matchAll(/<p class="big">[\s\S]*?<\/p>|<div class="note">[\s\S]*?<\/div>/g)].map(m=>m[0]).filter(h=>!/undefined|Infinity|NaN(?![OH])|>A — /.test(h)).join('')});
@@ -84,59 +91,104 @@ const D={uz:{},ru:{}};for(const n of Object.keys(RO))D.uz[n]=oqi('uz',n);for(con
 const N=Object.keys(D.uz),JAMI=N.reduce((a,n)=>a+D.uz[n].L.length,0);
 const karta=(l,up,n,h='h3')=>`<a href="${up}${l.url}" data-id="${n}/${l.id}"><svg viewBox="0 0 300 150" aria-hidden="true">${l.icon}</svg><span><${h}>${l.title}</${h}><small>${l.mv}. ${l.text}</small></span></a>`;
 
-for(const t of ['uz','ru']){const S=D[t],X=T[t],P=X.p,U1=t=='ru'?'../':'',KL=Object.keys(S); /* U1 — подъём из папки ru к корню сайта */
+for(const t of ['uz','ru']){const S=D[t],P=T[t].p,U1=t=='ru'?'../':'',KL=Object.keys(S); /* U1 — подъём из папки ru к корню сайта */
 /* --- Страница опыта --- */
 for(const n of KL)S[n].L.forEach((l,i,L)=>{
- const key=[1,2,3].map(k=>L[(i+k)%L.length]),desc=X.desc(l,n);
+ const X=tx(t,n),m=son(n),Y=yuq(n),FZ=fan(n)=='fizika',key=[1,2,3].map(k=>L[(i+k)%L.length]),desc=X.desc(l,m);
  const jih=l.eq?`<div class="card"><h2>${X.jih}</h2><p class="mute" style="margin:0">${l.goal}</p><div class="eq">${l.eq.map(([a,b,c])=>`<div>${c}<span><b>${a}</b><small>${b}</small></span></div>`).join('')}</div>${l.warn?`<div class="note"><b>${X.ehtiyot}</b> ${l.warn}</div>`:''}<button class="pri" data-go="1">${X.bosh}</button></div>`:`<div class="card"><p>${l.text}</p></div>`;
- wr(P+l.url+'index.html',bosh({t,title:X.title(l,n),og:X.ogt(l,n),desc,url:l.url,img:l.rasm,up:U1+'../../',ld:[
-  {'@context':'https://schema.org','@type':'LearningResource',name:l.title,alternateName:l.tema,description:l.text,url:SAYT+P+l.url,...(bor(l.rasm)?{image:SAYT+l.rasm}:{}),inLanguage:t,learningResourceType:X.tur,educationalLevel:X.sinf(n),about:l.tema,isAccessibleForFree:true,isPartOf:{'@type':'WebSite',name:X.nom,url:SAYT+P}},
-  non([X.nom,P],[X.sinf(n),P+n+'/'],[l.title,P+l.url])]})+`</head>
+ wr(P+l.url+'index.html',bosh({t,title:X.title(l,m),og:X.ogt(l,m),desc,url:l.url,img:l.rasm,up:U1+Y+'../',nom:X.nom,ld:[
+  {'@context':'https://schema.org','@type':'LearningResource',name:l.title,alternateName:l.tema,description:l.text,url:SAYT+P+l.url,...(bor(l.rasm)?{image:SAYT+l.rasm}:{}),inLanguage:t,learningResourceType:X.tur,educationalLevel:X.sinf(m),about:l.tema,isAccessibleForFree:true,isPartOf:{'@type':'WebSite',name:X.nom,url:SAYT+P}},
+  non([X.nom,P+(FZ?'fizika/':'')],[X.sinf(m),P+n+'/'],[l.title,P+l.url])]})+`</head>
 <body data-id="${n}/${l.id}">
-<header><div class="wrap">${ust(`<a href="../">← ${X.orqa(n)}</a>`,tilq(t,U1+"../../",l.url))}<h1>${l.title}</h1><p>${X.tag(l,n)}</p><div class="steps" id="steps">${X.qadam.map((s,j)=>`<span class="${j?'':'on'}">${j+1}. ${s}</span>`).join('')}</div></div></header>
+<header><div class="wrap">${ust(`<a href="../">← ${X.orqa(m)}</a>`,tilq(t,U1+Y+"../",l.url))}<h1>${l.title}</h1><p>${X.tag(l,m)}</p><div class="steps" id="steps">${X.qadam.map((s,j)=>`<span class="${j?'':'on'}">${j+1}. ${s}</span>`).join('')}</div></div></header>
 <main><div class="wrap" id="app">${jih}</div>
 <div class="wrap more">
 ${l.izoh?`<details><summary>${X.natija}</summary>${l.izoh}</details>`:''}
 ${l.qs?`<details><summary>${X.savol}</summary>${l.qs.map(q=>`<h3>${q[0]}</h3><p>${q[1][q[2]]}. ${q[3]}</p>`).join('')}</details>`:''}
-<h2>${X.keyin}</h2><div class="labs">${key.map(k=>karta(k,'../../',n)).join('')}</div>
+<h2>${X.keyin}</h2><div class="labs">${key.map(k=>karta(k,Y+'../',n)).join('')}</div>
 </div></main>
-<script src="../../assets/core.js"></script>
-<script src="../../assets/sim.js"></script>
-<script src="../labs/${l.id}.js"></script>
+<script src="${Y}../assets/core.js"></script>
+<script src="${Y}../assets/sim.js"></script>
+${FZ?`<script src="${Y}../assets/fizika.js"></script>\n`:''}<script src="../labs/${l.id}.js"></script>
 </body>
 </html>
 `)});
 
 /* --- Страница класса --- */
-for(const n of KL){const {L,bob}=S[n];
- wr(P+n+'/index.html',bosh({t,title:X.stitle(n),desc:X.sdesc(n,L.length),url:n+'/',img:P+`assets/og/${n}.png`,up:U1+'../',ld:[
-  {'@context':'https://schema.org','@type':'ItemList',name:X.sh1(n),numberOfItems:L.length,itemListElement:L.map((l,i)=>({'@type':'ListItem',position:i+1,name:l.title,url:SAYT+P+l.url}))},non([X.nom,P],[X.sinf(n),P+n+'/'])]})+`</head>
+for(const n of KL){const {L,bob}=S[n],X=tx(t,n),m=son(n),Y=yuq(n),FZ=fan(n)=='fizika',QL=KL.filter(q=>fan(q)==fan(n));
+ wr(P+n+'/index.html',bosh({t,title:X.stitle(m),desc:X.sdesc(m,L.length),url:n+'/',img:P+`assets/og/${String(n).replace('/','-')}.png`,up:U1+Y,nom:X.nom,ld:[
+  {'@context':'https://schema.org','@type':'ItemList',name:X.sh1(m),numberOfItems:L.length,itemListElement:L.map((l,i)=>({'@type':'ListItem',position:i+1,name:l.title,url:SAYT+P+l.url}))},non([X.nom,P+(FZ?'fizika/':'')],[X.sinf(m),P+n+'/'])]})+`</head>
 <body>
-<header><div class="wrap">${ust(`<a href="../">← ${X.barcha}</a>`,tilq(t,U1+'../',n+'/'))}<h1>${X.sh1(n)}</h1><p>${X.sp(L.length)}</p></div></header>
-<main><div class="wrap">${Object.keys(bob).map(b=>{const q=L.filter(l=>l.bob==b);return q.length?`<h2>${X.bob(b,bob[b])}</h2><div class="labs">${q.map(l=>karta(l,'../',n)).join('\n')}</div>`:''}).join('\n')}
-${KL.length>1?`<nav class="sinflar" aria-label="${X.boshqa}"><h2>${X.boshqa}</h2><div class="row">${KL.filter(m=>m!=n).map(m=>`<a class="btn" href="../${m}/">${X.sinf(m)}</a>`).join('')}</div></nav>`:''}</div></main>
-<script src="../assets/core.js"></script>
+<header><div class="wrap">${ust(`<a href="../">← ${X.barcha}</a>`,tilq(t,U1+Y,n+'/'))}<h1>${X.sh1(m)}</h1><p>${X.sp(L.length)}</p></div></header>
+<main><div class="wrap">${Object.keys(bob).map(b=>{const q=L.filter(l=>l.bob==b);return q.length?`<h2>${+b?X.bob(b,bob[b]):bob[b]}</h2><div class="labs">${q.map(l=>karta(l,Y,n)).join('\n')}</div>`:''}).join('\n')}
+${QL.length>1?`<nav class="sinflar" aria-label="${X.boshqa}"><h2>${X.boshqa}</h2><div class="row">${QL.filter(q=>q!=n).map(q=>`<a class="btn" href="../${son(q)}/">${X.sinf(son(q))}</a>`).join('')}</div></nav>`:''}</div></main>
+<script src="${Y}assets/core.js"></script>
 </body>
 </html>
 `)}
 }
 
-/* --- Главная: меняются только <head>, полка и карточки, остальное правится руками --- */
-for(const t of ['uz','ru']){let h=rd('index.html');const qism=(k,s)=>{const a=`<!--${k}-->`,b=`<!--/${k}-->`,i=h.indexOf(a),j=h.indexOf(b);if(i<0||j<0)throw Error('index.html: '+k);h=h.slice(0,i+a.length)+s+h.slice(j)};
- const RANG={7:'#a6e02b',8:'#ffb11f',9:'#ff5b57',10:'#3d8bff',11:'#a86bf5'},K='M-15 -122V-84L-50 -14Q-56 0 -42 0H42Q56 0 50 -14L15 -84V-122';
- const X=T[t],P=X.p;h=bosh({t,title:X.htitle,desc:X.hdesc(JAMI),url:'',img:P+'assets/og/bosh.png',up:t=='ru'?'../':'',ld:[{'@context':'https://schema.org','@type':'WebSite',name:X.nom,url:SAYT+P,inLanguage:t}]})+h.slice(h.indexOf('<style>'));qism('til',tilq(t,t=='ru'?'../':'',''));
- qism('polka',N.map(n=>`<a href="${t=='ru'&&!D.ru[n]?'../':''}${n}/" class="s${n}" data-sinf="${n}"><svg viewBox="-60 -132 120 134" aria-hidden="true"><g class="kolba"><clipPath id="k${n}"><path d="${K}Z"/></clipPath><path d="${K}Z" fill="#fff" fill-opacity=".72"/><g clip-path="url(#k${n})"><rect x="-60" y="-74" width="120" height="80" fill="${RANG[n]}"/><rect x="-60" y="-74" width="120" height="4" fill="#fff" opacity=".45"/>${[[-20,0,4],[8,.7,6],[24,1.4,4],[-6,1.9,5]].map(p=>`<circle class="puf" cx="${p[0]}" cy="-14" r="${p[2]}" fill="#fff" fill-opacity=".7" style="animation-delay:${p[1]}s"/>`).join('')}</g><path d="${K}" fill="none" stroke="#17488c" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -122H20" stroke="#17488c" stroke-width="7" stroke-linecap="round"/><text y="-20" font-size="${n>9?36:44}" font-weight="900" text-anchor="middle" fill="#12283f">${n}</text></g></svg><span><b>${X.sinf(n)}</b>${X.soni(D.uz[n].L.length)}${t=='ru'&&!D.ru[n]?', пока на узбекском':''}<i></i></span></a>`).join('\n'));
- qism('tanlangan',(t=='uz'?[['7','neytrallanish'],['10','kumush'],['11','ota']]:[['8','atom'],['8','ishqoriy'],['8','suyultirish']]).map(([n,i])=>karta(D[t][n].L.find(l=>l.id==i),'',n)).join('\n'));
- if(t=='ru')for(const[a,b]of [['<h1>Kimyo laboratoriyasi</h1>','<h1>Лаборатория химии</h1>'],['Darslikdagi tajribalarni telefon yoki kompyuterda bajaring. Sinfingiz yozilgan kolbani tanlang.','Выполняйте опыты из учебника на телефоне или компьютере. Выберите колбу со своим классом.'],['aria-label="Sinflar"','aria-label="Классы"'],['Shulardan boshlab ko‘ring','Начните с этих'],['Bepul, ro‘yxatdan o‘tish shart emas. Virtual tajriba haqiqiy laboratoriya ishining o‘rnini bosmaydi, unga tayyorlaydi.','Бесплатно и без регистрации. Виртуальный опыт не заменяет настоящую лабораторную работу, а готовит к ней.'],['<script src="assets/core.js">','<script src="assets/core.js">']]){if(!h.includes(a))throw Error('index.html: '+a);h=h.replace(a,b)}
- wr(P+'index.html',h)}
+/* --- Главная и страницы предметов --- */
+const RANG={6:'#ff8fc0',7:'#a6e02b',8:'#ffb11f',9:'#ff5b57',10:'#3d8bff',11:'#a86bf5'},CH='#17488c',INK='#12283f';
+const BT={
+uz:{nom:'Maktab laboratoriyasi',title:'Virtual laboratoriya: kimyo va fizika tajribalari',desc:(a,b)=>`Maktab darsliklari bo‘yicha bepul virtual tajribalar: kimyo ${a} ta, fizika ${b} ta. Telefon yoki kompyuterda, ro‘yxatdan o‘tmasdan bajaring.`,
+ p:'Darslikdagi tajribalarni telefon yoki kompyuterda o‘zingiz bajaring. Fanni va sinfingizni tanlang.',kimyo:'Kimyo',fizika:'Fizika',shu:'Shulardan boshlab ko‘ring',oyoq:'Bepul, ro‘yxatdan o‘tish shart emas. Virtual tajriba haqiqiy laboratoriya ishining o‘rnini bosmaydi, unga tayyorlaydi.',barcha:'Barcha fanlar',kut:'Tayyorlanmoqda',sinflar:'Sinflar',
+ fan:{kimyo:{h1:'Kimyo laboratoriyasi',p:'Darslikdagi tajribalarni telefon yoki kompyuterda bajaring. Sinfingiz yozilgan kolbani tanlang.',title:T.uz.htitle,desc:T.uz.hdesc},
+  fizika:{h1:'Fizika laboratoriyasi',p:'O‘lchang, torting, yoriting, zanjir tuzing. Sinfingiz yozilgan toshni tanlang.',title:'Fizika laboratoriyasi: maktab uchun virtual tajribalar',desc:k=>`Fizika darsliklari bo‘yicha ${k} ta bepul virtual tajriba, o‘zbek tilida. Telefon yoki kompyuterda, ro‘yxatdan o‘tmasdan bajaring.`}}},
+ru:{nom:'Школьная лаборатория',title:'Виртуальная лаборатория: опыты по химии и физике',desc:(a,b)=>`Бесплатные виртуальные опыты по школьным учебникам Узбекистана: химия на русском языке, физика пока на узбекском. На телефоне или компьютере, без регистрации.`,
+ p:'Выполняйте опыты из учебника сами, на телефоне или компьютере. Выберите предмет и класс.',kimyo:'Химия',fizika:'Физика',shu:'Начните с этих',oyoq:'Бесплатно и без регистрации. Виртуальный опыт не заменяет настоящую лабораторную работу, а готовит к ней.',barcha:'Все предметы',kut:'Готовится',sinflar:'Классы',
+ fan:{kimyo:{h1:'Лаборатория химии',p:'Выполняйте опыты из учебника на телефоне или компьютере. Выберите колбу со своим классом.',title:T.ru.htitle,desc:T.ru.hdesc}}}};
+const FN=f=>N.filter(n=>fan(n)==f),SONI=f=>FN(f).reduce((a,n)=>a+D.uz[n].L.length,0);
+/* колба с номером класса */
+const KOLBA=(n,on=1)=>{const K='M-15 -122V-84L-50 -14Q-56 0 -42 0H42Q56 0 50 -14L15 -84V-122';return `<svg viewBox="-60 -132 120 134" aria-hidden="true"><g class="kolba"><clipPath id="k${n}"><path d="${K}Z"/></clipPath><path d="${K}Z" fill="#fff" fill-opacity=".72"/><g clip-path="url(#k${n})"><rect x="-60" y="-74" width="120" height="80" fill="${RANG[n]}"/><rect x="-60" y="-74" width="120" height="4" fill="#fff" opacity=".45"/>${[[-20,0,4],[8,.7,6],[24,1.4,4],[-6,1.9,5]].map(p=>`<circle class="puf" cx="${p[0]}" cy="-14" r="${p[2]}" fill="#fff" fill-opacity=".7" style="animation-delay:${p[1]}s"/>`).join('')}</g><path d="${K}" fill="none" stroke="${CH}" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -122H20" stroke="${CH}" stroke-width="7" stroke-linecap="round"/><text y="-20" font-size="${n>9?36:44}" font-weight="900" text-anchor="middle" fill="${INK}">${n}</text></g></svg>`};
+/* гиря с номером класса */
+const TOSH=(n,on=1)=>`<svg viewBox="-60 -132 120 134" aria-hidden="true"><g class="kolba"${on?'':' opacity=".45"'}><path d="M-12 -82V-94H12V-82" fill="${on?RANG[n]:'#c9d6de'}" stroke="${CH}" stroke-width="4"/><rect x="-22" y="-112" width="44" height="20" rx="10" fill="${on?RANG[n]:'#c9d6de'}" stroke="${CH}" stroke-width="4"/><path d="M-32 -82H32Q46 -82 46 -68V-8Q46 0 38 0H-38Q-46 0 -46 -8V-68Q-46 -82 -32 -82Z" fill="${on?RANG[n]:'#c9d6de'}" stroke="${CH}" stroke-width="4"/><path d="M-34 -64V-16" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><text y="-24" font-size="${n>9?42:48}" font-weight="900" text-anchor="middle" fill="${INK}">${n}</text></g></svg>`;
+/* сцены на главной */
+const SAHNA={
+kimyo:()=>{const K='M-15 -122V-84L-50 -14Q-56 0 -42 0H42Q56 0 50 -14L15 -84V-122',puf=(x,y,r,d)=>`<circle class="puf" cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".75" style="animation-delay:${d}s"/>`,pr=(x,c)=>`<g transform="translate(${x} 176)"><path d="M-13 -96V-13A13 13 0 0 0 13 -13V-96Z" fill="#fff" fill-opacity=".7"/><path d="M-13 -52V-13A13 13 0 0 0 13 -13V-52Z" fill="${c}"/>${puf(0,-16,3.5,x%3*.7)}<path d="M-13 -96V-13A13 13 0 0 0 13 -13V-96" fill="none" stroke="${CH}" stroke-width="4"/><path d="M-18 -96H18" stroke="${CH}" stroke-width="6" stroke-linecap="round"/></g>`;
+ return `<g transform="translate(108 200) scale(1.42)"><clipPath id="kb"><path d="${K}Z"/></clipPath><path d="${K}Z" fill="#fff" fill-opacity=".75"/><g clip-path="url(#kb)"><rect x="-60" y="-70" width="120" height="80" fill="#a6e02b"/><rect x="-60" y="-70" width="120" height="4" fill="#fff" opacity=".5"/>${puf(-22,-12,4,0)+puf(6,-12,7,.7)+puf(24,-12,4,1.4)+puf(-6,-12,5,2)}</g><path d="${K}" fill="none" stroke="${CH}" stroke-width="3.6" stroke-linejoin="round"/><path d="M-20 -122H20" stroke="${CH}" stroke-width="6" stroke-linecap="round"/></g>${pr(222,'#ff5b57')+pr(268,'#ffb11f')+pr(314,'#a86bf5')}<path d="M196 106H340M202 106V200M334 106V200" stroke="${CH}" stroke-width="6" stroke-linecap="round" fill="none"/>`},
+/* маятник Ньютона и лампочка */
+fizika:()=>{const x=i=>96+i*30,sh=(i,k='')=>`<g ${k?`class="${k}"`:''}><path d="M${x(i)} 34V148" stroke="${CH}" stroke-width="2.5"/><circle cx="${x(i)}" cy="160" r="14.500" fill="${['#ff5b57','#ffb11f','#a6e02b','#3d8bff','#a86bf5'][i]}" stroke="${CH}" stroke-width="4"/><path d="M${x(i)-7} 155Q${x(i)-4} 150 ${x(i)+1} 150" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+ return `<path d="M48 200V34H264V200" fill="none" stroke="${CH}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>${[1,2,3].map(i=>sh(i)).join('')+sh(0,'nyu chap')+sh(4,'nyu ong')}<g transform="translate(326 200)"><g class="nur" stroke="#ff8a00" stroke-width="5" stroke-linecap="round"><path d="M0 -142V-154M-36 -127L-45 -136M36 -127L45 -136M-50 -92H-62M50 -92H62"/></g><circle cy="-92" r="34" fill="#fff6b8" stroke="${CH}" stroke-width="4"/><path d="M-10 -62L-12 -88L-4 -80L0 -92L4 -80L12 -88L10 -62" fill="none" stroke="#ff8a00" stroke-width="3.500" stroke-linejoin="round"/><path d="M-14 -60H14V-40H-14Z" fill="#c9d6de" stroke="${CH}" stroke-width="4"/><path d="M-30 0V-14Q-30 -40 0 -40Q30 -40 30 -14V0Z" fill="#ff5b57" stroke="${CH}" stroke-width="4"/></g>`}};
+const sinfUrl=(t,n)=>(t=='ru'&&!D.ru[n]?'../':'')+n+'/';
+for(const t of ['uz','ru']){const X=T[t],B=BT[t],P=X.p,U1=t=='ru'?'../':'',faqat=(n)=>t=='ru'&&!D.ru[n];
+ const topl=q=>q.filter(q=>D[t][q[0]]).map(([n,i])=>[n,D[t][n].L.find(l=>l.id==i)]).filter(q=>q[1]);
+ /* главная: предмет и сразу класс */
+ wr(P+'index.html',bosh({t,title:B.title,desc:B.desc(SONI('kimyo'),SONI('fizika')),url:'',img:P+'assets/og/lab.png',up:U1,nom:B.nom,ld:[{'@context':'https://schema.org','@type':'WebSite',name:B.nom,url:SAYT+P,inLanguage:t}]})+`</head>
+<body>
+<header class="tepa"><div class="wrap">${ust(`<h1>${B.nom}</h1>`,tilq(t,U1,''))}<p>${B.p}</p></div></header>
+<main class="uy"><div class="fanlar">${Object.keys(FAN).filter(f=>FN(f).length).map(f=>{const uzb=t=='ru'&&!FN(f).some(n=>D.ru[n]);return `<section class="fan ${f}"><a class="rasm" href="${uzb?'../':''}${FAN[f].pap}"><svg viewBox="0 0 400 204" aria-hidden="true">${SAHNA[f]()}</svg><h2>${B[f]}</h2></a><div class="stol"><p>${X.soni(SONI(f))}${uzb?', пока на узбекском':''}</p><nav class="raqam" aria-label="${B[f]}: ${B.sinflar.toLowerCase()}">${FN(f).map(n=>`<a href="${sinfUrl(t,n)}" style="background:${RANG[son(n)]}">${son(n)}<small>${t=='ru'?'класс':'sinf'}</small></a>`).join('')}</nav></div></section>`}).join('\n')}</div>
+<div class="wrap ish"><h2>${B.shu}</h2><div class="labs">${topl(t=='uz'?[['7','neytrallanish'],['fizika/6','arximed'],['10','kumush'],['fizika/6','elektr-zanjiri'],['11','ota'],['fizika/6','prizma']]:[['8','atom'],['7','neytrallanish'],['10','kumush']]).map(([n,l])=>karta(l,'',n)).join('\n')}</div></div></main>
+<footer><div class="wrap">${B.oyoq}</div></footer>
+<script src="${t=='ru'?'':''}assets/core.js"></script>
+</body>
+</html>
+`);
+ /* страница предмета */
+ for(const f in B.fan){if(!FN(f).length)continue;const Q=B.fan[f],nom=f=='fizika'?FT[t].nom:X.nom;
+  wr(P+FAN[f].pap+'index.html',bosh({t,title:Q.title,desc:Q.desc(SONI(f)),url:FAN[f].pap,img:P+(f=='kimyo'?'assets/og/bosh.png':`assets/og/${f}.png`),up:U1+'../',nom,ld:[{'@context':'https://schema.org','@type':'CollectionPage',name:Q.h1,url:SAYT+P+FAN[f].pap,inLanguage:t},non([B.nom,P],[Q.h1,P+FAN[f].pap])]})+`</head>
+<body>
+<div class="hero ${f}"><div class="wrap">${ust(`<a href="../">← ${B.barcha}</a>`,tilq(t,U1+'../',FAN[f].pap))}
+<h1>${Q.h1}</h1>
+<p>${Q.p}</p>
+<nav class="polka" aria-label="${B.sinflar}">${FAN[f].sinf.map(m=>{const n=f=='kimyo'?''+m:f+'/'+m,on=D.uz[n],S=(f=='kimyo'?KOLBA:TOSH)(m,!!on);return on?`<a href="../${sinfUrl(t,n)}" data-sinf="${n}">${S}<span><b>${X.sinf(m)}</b>${X.soni(on.L.length)}${faqat(n)?', пока на узбекском':''}<i></i></span></a>`:`<div class="kut">${S}<span><b>${X.sinf(m)}</b>${B.kut}</span></div>`}).join('\n')}</nav>
+</div></div>
+<main class="ish"><div class="wrap">
+<h2>${B.shu}</h2>
+<div class="labs">${topl(f=='fizika'?[['fizika/6','arximed'],['fizika/6','elektr-zanjiri'],['fizika/6','prizma']]:t=='uz'?[['7','neytrallanish'],['10','kumush'],['11','ota']]:[['8','atom'],['8','ishqoriy'],['8','suyultirish']]).map(([n,l])=>karta(l,'../',n)).join('\n')}</div></div></main>
+<footer><div class="wrap">${B.oyoq}</div></footer>
+<script src="../assets/core.js"></script>
+</body>
+</html>
+`)}}
 
 /* --- sitemap и 404 --- */
-const U=['uz','ru'].flatMap(t=>['',...Object.keys(D[t]).map(n=>n+'/'),...Object.keys(D[t]).flatMap(n=>D[t][n].L.map(l=>l.url))].map(u=>T[t].p+u));
+const U=['uz','ru'].flatMap(t=>['',...Object.keys(BT[t].fan).filter(f=>FN(f).length).map(f=>FAN[f].pap),...Object.keys(D[t]).map(n=>n+'/'),...Object.keys(D[t]).flatMap(n=>D[t][n].L.map(l=>l.url))].map(u=>T[t].p+u));
 wr('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${U.map(u=>`<url><loc>${SAYT+u}</loc></url>`).join('\n')}\n</urlset>\n`);
 wr('404.html',`<!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sahifa topilmadi</title><meta name="robots" content="noindex"><link rel="stylesheet" href="${SAYT}assets/style.css"></head>
 <body><header><div class="wrap"><h1>Sahifa topilmadi</h1><p>Havola eskirgan yoki noto‘g‘ri yozilgan.</p></div></header>
-<main><div class="wrap"><h2>Sinfingizni tanlang</h2><div class="row">${N.map(n=>`<a class="btn" href="${SAYT+n}/">${n}-sinf</a>`).join('')}<a class="btn" href="${SAYT}">Bosh sahifa</a></div></div></main></body></html>
+<main><div class="wrap"><h2>Sinfingizni tanlang</h2><div class="row">${N.map(n=>`<a class="btn" href="${SAYT+n}/">${son(n)}-sinf ${fan(n)}</a>`).join('')}<a class="btn" href="${SAYT}">Bosh sahifa</a></div></div></main></body></html>
 `);
-export {D,T,N,SAYT,JAMI};
+export {D,T,FT,BT,N,FN,SONI,fan,son,SAHNA,SAYT,JAMI};
 console.log(`Tayyor: ${JAMI} ta tajriba, ${U.length} ta sahifa. Rasmsiz: ${['uz','ru'].flatMap(t=>Object.values(D[t]).flatMap(q=>q.L)).filter(l=>!bor(l.rasm)).length}`);

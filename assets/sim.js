@@ -56,6 +56,7 @@ const SIM=L=>LAB({...L,mount(app,{steps,save,done,saved}){
   /* run: animatsiya; tugagach fn chaqiriladi. p: 0…1 yoki null */
   run(n,d,fn){an[n]={t:performance.now(),d,fn}},p:n=>an[n]?Math.min(1,(performance.now()-an[n].t)/an[n].d):null,busy:()=>Object.keys(an).length>0,
   snd(k){if(!st.snd)return;try{ax=ax||new(window.AudioContext||window.webkitAudioContext)();ax.resume();const t=ax.currentTime,g=ax.createGain();g.connect(ax.destination);
+   if(k[0]=='~'){const[,f,v,d]=k.split('~').map(Number),o=ax.createOscillator();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o.start(t);o.stop(t+d);return}
    if(k=='drip'||k=='click'){const o=ax.createOscillator();o.frequency.setValueAtTime(k=='drip'?1200:300,t);o.frequency.exponentialRampToValueAtTime(k=='drip'?380:180,t+.1);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);o.start(t);o.stop(t+.16);return}
    const [d,f,v]={pour:[1,900,.14],fizz:[1.6,3800,.05],pop:[.16,500,.6],hiss:[.7,2400,.05]}[k],n=ax.sampleRate*d|0,b=ax.createBuffer(1,n,ax.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(k=='pop'?Math.exp(-i/n*7):Math.sin(Math.PI*i/n));
    const s=ax.createBufferSource(),q=ax.createBiquadFilter();s.buffer=b;q.type='bandpass';q.frequency.value=f;q.Q.value=.7;g.gain.value=v;s.connect(q).connect(g);s.start()}catch(e){}}
