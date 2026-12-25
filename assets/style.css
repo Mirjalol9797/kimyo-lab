@@ -124,3 +124,6 @@ td i{display:inline-block;width:100%;max-width:90px;height:22px;border-radius:4p
 .more details p{margin:0;max-width:70ch}
 .more details .big{margin:4px 0 12px}
 .polka i{font-style:normal}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.til{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:600px){:lang(ru) table{font-size:13px;overflow-wrap:break-word}:lang(ru) td,:lang(ru) th{padding:5px;line-height:1.35;hyphens:auto}}
