@@ -84,7 +84,7 @@ main{padding:18px 16px 40px}
 .labs svg{display:block;width:100%;height:auto;background:#cdefff}
 .labs a:nth-child(5n+2) svg{background:#ffe98f}.labs a:nth-child(5n+3) svg{background:#c9f5d3}.labs a:nth-child(5n+4) svg{background:#ffd6e4}.labs a:nth-child(5n) svg{background:#e4dbff}
 .labs span{padding:14px 16px;display:grid;gap:4px;align-content:start}
-.labs b{font-size:20px;font-weight:900;line-height:1.15}
+.labs h3{font-size:20px;font-weight:900;line-height:1.15;margin:0}
 .labs small{font-size:15px;color:var(--mute);line-height:1.35}
 .labs em{font-style:normal;font-weight:800;color:var(--ok);font-size:15px}
 @media(max-width:860px){.lab,.res{grid-template-columns:minmax(0,1fr)}}
@@ -110,3 +110,17 @@ td i{display:inline-block;width:100%;max-width:90px;height:22px;border-radius:4p
 @media(max-width:700px){.wip{grid-template-columns:1fr}}
 .scroll{overflow-x:auto}.scroll table{font-size:14px}.scroll td,.scroll th{padding:6px}
 .bar i{min-width:max-content;box-sizing:border-box}.scroll+table,.bars+table,.note+table{margin-top:14px}
+
+/* Tajriba ostidagi matn: natija, savol-javob, keyingi tajribalar */
+.more{margin-top:32px}
+.more>h2{margin-top:32px}
+.more details{background:var(--glass);border:2px solid var(--line);border-radius:16px;margin:0 0 12px;padding:0 16px}
+.more summary{cursor:pointer;font-weight:800;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";color:var(--main);font-weight:900;font-size:24px;line-height:1;width:18px}
+.more details[open] summary::before{content:"−"}
+.more details[open]{padding-bottom:16px}
+.more details h3{font-size:17px;margin:14px 0 4px}
+.more details p{margin:0;max-width:70ch}
+.more details .big{margin:4px 0 12px}
+.polka i{font-style:normal}
