@@ -1,0 +1,2 @@
+/* 10-sinf geografiya: Jahonning iqtisodiy-ijtimoiy geografiyasi (2022-yilgi darslik) */
+SINF({n:10,par:true,bob:{1:T('Jahonning siyosiy xaritasi','Политическая карта мира'),2:T('Jahon tabiiy resurslari','Мировые природные ресурсы'),3:T('Jahon aholisi','Население мира'),4:T('Jahon xo‘jaligi geografiyasi','География мирового хозяйства'),5:T('Yevropa mamlakatlari','Страны Европы'),6:T('Osiyo mamlakatlari','Страны Азии'),7:T('Afrika, Avstraliya va Amerika mamlakatlari','Страны Африки, Австралии и Америки')}});

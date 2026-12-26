@@ -1,0 +1,2 @@
+/* 9-sinf geografiya: Jahon iqtisodiy-ijtimoiy geografiyasi (A. Qayumov va boshqalar darsligi) */
+SINF({n:9,par:true,bob:{1:T('Jahonning siyosiy xaritasi','Политическая карта мира'),2:T('Jahon tabiiy resurslari','Мировые природные ресурсы'),3:T('Jahon aholisi geografiyasi','География населения мира'),4:T('Jahon xo‘jaligi geografiyasi','География мирового хозяйства'),5:T('Yevropa mamlakatlari','Страны Европы'),6:T('Osiyo mamlakatlari','Страны Азии'),7:T('Afrika, Avstraliya va Amerika mamlakatlari','Страны Африки, Австралии и Америки')}});

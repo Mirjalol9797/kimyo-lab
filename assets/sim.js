@@ -79,7 +79,7 @@ const SIM=L=>LAB({...L,mount(app,{steps,save,done,saved}){
   if(!(ticks++%12))ui();
   requestAnimationFrame(frame)}
  const pt=e=>{const s=$('scene'),q=s.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(s.getScreenCTM().inverse())};
- const zone=(q,to)=>{const Z=L.zones?.(st.s)||{};for(const k in Z){const z=Z[k];if((!to||to.includes(k))&&q.x>=z[0]&&q.y>=z[1]&&q.x<=z[2]&&q.y<=z[3])return k}};
+ const zone=(q,to)=>{if(!to&&L.joyTop)return L.joyTop(q,st.s);const Z=L.zones?.(st.s)||{};for(const k in Z){const z=Z[k];if((!to||to.includes(k))&&q.x>=z[0]&&q.y>=z[1]&&q.x<=z[2]&&q.y<=z[3])return k}};
  app.addEventListener('pointerdown',e=>{const sv=e.target.closest('#scene');if(!sv)return;const q=pt(e);let k=null,o=null;
   for(const t of things().reverse()){const b=t.box||[-24,-50,24,8];if(q.x>=t.x+b[0]&&q.x<=t.x+b[2]&&q.y>=t.y+b[1]&&q.y<=t.y+b[3]){k=t.k;o=t;break}}
   if(!o){k=zone(q);if(!k)return}

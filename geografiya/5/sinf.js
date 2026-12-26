@@ -1,0 +1,2 @@
+/* 5-sinf geografiya: boblar (P. Gulyamov va boshqalar, 2020-yil darsligi) */
+SINF({n:5,par:true,bob:{2:T('Yer — Quyosh sistemasidagi sayyora','Земля — планета Солнечной системы'),3:T('Geografik xaritalar','Географические карты'),4:T('Yerning qattiq qobig‘i — litosfera','Литосфера — твёрдая оболочка Земли'),5:T('Yerning suv qobig‘i — gidrosfera','Гидросфера — водная оболочка Земли'),6:T('Yerning havo qobig‘i — atmosfera','Атмосфера — воздушная оболочка Земли'),7:T('Biosfera. Inson va tabiat','Биосфера. Человек и природа')}});

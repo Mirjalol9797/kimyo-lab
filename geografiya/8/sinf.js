@@ -1,0 +1,2 @@
+/* 8-sinf geografiya: O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi (P. Musayev, J. Musayev darsligi) */
+SINF({n:8,bob:{1:T('O‘zbekistonning geografik o‘rni va ma’muriy tuzilishi','Географическое положение и административное устройство Узбекистана'),2:T('Tabiiy boyliklar, aholi va mehnat resurslari','Природные ресурсы, население и трудовые ресурсы'),3:T('Milliy iqtisodiyotning tarkibiy tuzilishi','Структура национальной экономики'),4:T('O‘zbekistonning hududiy ta’rifi','Региональная характеристика Узбекистана')}});

@@ -1,0 +1,2 @@
+/* 6-sinf geografiya: bo‘limlar (A. Soatov va boshqalar darsligi) */
+SINF({n:6,par:true,bob:{qobiq:T('Geografik qobiq','Географическая оболочка'),okean:T('Okeanlar tabiati','Природа океана'),afrika:T('Afrika','Африка'),avstraliya:T('Avstraliya va Okeaniya','Австралия и Океания'),antarktida:T('Antarktida','Антарктида'),janubiy:T('Janubiy Amerika','Южная Америка'),shimoliy:T('Shimoliy Amerika va Shimoliy Muz okeani','Северная Америка и Северный Ледовитый океан'),yevrosiyo:T('Yevrosiyo','Евразия')}});
