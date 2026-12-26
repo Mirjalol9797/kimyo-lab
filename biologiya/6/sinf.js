@@ -1,0 +1,2 @@
+/* 6-sinf biologiya (botanika): boblar (O‘. Pratov va boshqalar darsligi) */
+SINF({n:6,par:true,bob:{1:T('O‘simliklar dunyosi bilan umumiy tanishuv','Общее знакомство с растительным миром'),2:T('Hujayra — hayotning asosi','Клетка — основа жизни'),3:T('Gulli o‘simliklarning vegetativ va generativ organlari','Вегетативные и генеративные органы растений'),4:T('Gulli o‘simliklarning hayotiy faoliyati','Жизнедеятельность растений'),5:T('O‘simliklar sistematikasi','Систематика растений')}});

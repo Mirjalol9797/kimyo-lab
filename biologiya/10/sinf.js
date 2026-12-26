@@ -1,0 +1,2 @@
+/* 10-sinf biologiya: boblar */
+SINF({n:10,par:true,bob:{1:T('Molekulyar biologiya','Молекулярная биология'),2:T('Hujayra biologiyasi','Клеточная биология'),3:T('Hayotiy jarayonlar','Жизненные процессы'),4:T('Irsiyat va o‘zgaruvchanlik','Наследственность и изменчивость'),5:T('Genetik muhandislik va biotexnologiya','Генная инженерия и биотехнология'),6:T('Ekosistema','Экосистема'),7:T('Evolutsiya','Эволюция')}});

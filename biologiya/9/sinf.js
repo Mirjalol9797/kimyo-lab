@@ -1,0 +1,2 @@
+/* 9-sinf biologiya: bo‘limlar (J. Tolipova va boshqalar darsligi) */
+SINF({n:9,par:true,bob:{1:T('Organik olam haqida ma’lumot','Сведения об органическом мире'),2:T('Hujayra haqida ta’limot','Учение о клетке'),3:T('Hayotiy jarayonlarning kimyoviy asoslari','Химические основы жизненных процессов'),4:T('Moddalar almashinuvi','Обмен веществ'),5:T('Ko‘payish va individual rivojlanish','Размножение и индивидуальное развитие'),6:T('Genetika asoslari','Основы генетики'),7:T('Seleksiya','Селекция')}});
